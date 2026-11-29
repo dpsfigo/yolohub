@@ -1,0 +1,7 @@
+{
+  "n_gt_instances": 50,
+  "n_matched": 49,
+  "mean_boundary_iou_all_gt": 0.8356619443796325,
+  "first_stage_weights": "/Users/figo/cv/yolohub-imgsz-1024/runs/segment/balloon-proto-imgsz-1024/weights/best.pt",
+  "refiner_weights": "/Users/figo/cv/yolo26-roi-balloon-exps/boundary-refine/weights/best.pt"
+}

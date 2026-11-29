@@ -1,0 +1,90 @@
+{
+  "dataset": "Matterport balloon-seg val, 13 images / 50 instances",
+  "protocol": {
+    "rule": "COCO-style absolute GT mask area at original image resolution",
+    "small": "area < 1024 (32^2)",
+    "medium": "1024 <= area <= 9216 (96^2)",
+    "large": "area > 9216 (96^2)",
+    "not_used_for_binning": [
+      "bbox area",
+      "area / image_area"
+    ],
+    "compatible_with": "eval-protocol LARGE_AREA = 96*96 (experiment 8 large split)"
+  },
+  "notes": [
+    "New report only. Experiment 8 metrics/summary.json, aligned/, and scale-stratified.* were not rewritten."
+  ],
+  "methods": {
+    "rtmdet-ins-yolohub": {
+      "method": "rtmdet-ins-yolohub",
+      "title": "RTMDet-Ins yolohub port",
+      "n_gt_total": 50,
+      "n_matched_total": 49,
+      "all": {
+        "n_gt": 50,
+        "n_matched": 49,
+        "recall_at_maskiou50": 0.98,
+        "mean_boundary_iou_all_gt": 0.884383076731918,
+        "mean_boundary_iou_matched": 0.9024317109509369,
+        "mean_hd95_px_matched": 0.7011558907817363,
+        "mean_assd_px_matched": 0.11061423461485718
+      },
+      "bins": {
+        "small": {
+          "n_gt": 2,
+          "n_matched": 1,
+          "recall_at_maskiou50": 0.5,
+          "mean_boundary_iou_all_gt": 0.3050847457627119,
+          "mean_boundary_iou_matched": 0.6101694915254238,
+          "mean_hd95_px_matched": 2.4730116363983363,
+          "mean_assd_px_matched": 0.40475725496175924
+        },
+        "medium": {
+          "n_gt": 18,
+          "n_matched": 18,
+          "recall_at_maskiou50": 1.0,
+          "mean_boundary_iou_all_gt": 0.8716661423645324,
+          "mean_boundary_iou_matched": 0.8716661423645324,
+          "mean_hd95_px_matched": 1.5490903895503745,
+          "mean_assd_px_matched": 0.15922758990189123
+        },
+        "large": {
+          "n_gt": 30,
+          "n_matched": 30,
+          "recall_at_maskiou50": 1.0,
+          "mean_boundary_iou_all_gt": 0.9306331260836297,
+          "mean_boundary_iou_matched": 0.9306331260836297,
+          "mean_hd95_px_matched": 0.13333333333333333,
+          "mean_assd_px_matched": 0.07164145409774
+        }
+      }
+    }
+  },
+  "closeups": [
+    {
+      "crop": "three-balloons",
+      "n_gt": 3,
+      "rtmdet-ins-yolohub": 0.9120265296415241
+    },
+    {
+      "crop": "right-balloon",
+      "n_gt": 1,
+      "rtmdet-ins-yolohub": 0.9008156193213033
+    },
+    {
+      "crop": "yellow-balloon",
+      "n_gt": 1,
+      "rtmdet-ins-yolohub": 0.9145939170020453
+    },
+    {
+      "crop": "purple-balloon",
+      "n_gt": 1,
+      "rtmdet-ins-yolohub": 0.9370024229837314
+    },
+    {
+      "crop": "puffles-cluster",
+      "n_gt": 7,
+      "rtmdet-ins-yolohub": 0.9150138622295944
+    }
+  ]
+}

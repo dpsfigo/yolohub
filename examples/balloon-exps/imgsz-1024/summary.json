@@ -1,0 +1,180 @@
+{
+  "dataset": "Matterport balloon-seg val, 13 images / 50 instances",
+  "table": [
+    {
+      "method": "proto",
+      "title": "官方 proto",
+      "weights": "/Users/figo/cv/yolohub/runs/segment/balloon-proto-seg/weights/best.pt",
+      "n_matched": 47,
+      "recall_at_maskiou50": 0.94,
+      "mean_boundary_iou_all_gt": 0.7163475697274865,
+      "mean_boundary_iou_matched": 0.7620718826888156,
+      "mean_mask_iou_all_gt": 0.7705403898947091,
+      "mean_mask_iou_matched": 0.8197238190369246,
+      "n_large_gt": 30,
+      "mean_boundary_iou_large_all_gt": 0.779208556646477
+    },
+    {
+      "method": "roi14",
+      "title": "RoI joint 14/28",
+      "weights": "/Users/figo/cv/yolohub/runs/segment/balloon-roi-joint/weights/best.pt",
+      "n_matched": 46,
+      "recall_at_maskiou50": 0.92,
+      "mean_boundary_iou_all_gt": 0.7464843454787663,
+      "mean_boundary_iou_matched": 0.8113960276943112,
+      "mean_mask_iou_all_gt": 0.7943117514617022,
+      "mean_mask_iou_matched": 0.8633823385453286,
+      "n_large_gt": 30,
+      "mean_boundary_iou_large_all_gt": 0.8251086572809853
+    },
+    {
+      "method": "imgsz1024",
+      "title": "官方 proto 1024",
+      "weights": "/Users/figo/cv/yolohub-imgsz-1024/runs/segment/balloon-proto-imgsz-1024/weights/best.pt",
+      "n_matched": 49,
+      "recall_at_maskiou50": 0.98,
+      "mean_boundary_iou_all_gt": 0.7999115412577348,
+      "mean_boundary_iou_matched": 0.8162362665895253,
+      "mean_mask_iou_all_gt": 0.8423733101751166,
+      "mean_mask_iou_matched": 0.8595646022195068,
+      "n_large_gt": 30,
+      "mean_boundary_iou_large_all_gt": 0.8405587751306491
+    }
+  ],
+  "per_crop": [
+    {
+      "id": "three-balloons",
+      "image": "410488422_5f8991f26e_b.jpg",
+      "xyxy": [
+        80,
+        0,
+        1024,
+        320
+      ],
+      "scores": {
+        "proto": {
+          "n_gt_in_crop": 3,
+          "mean_boundary_iou_all_gt": 0.8409875174195659
+        },
+        "roi14": {
+          "n_gt_in_crop": 3,
+          "mean_boundary_iou_all_gt": 0.8471169994391058
+        },
+        "imgsz1024": {
+          "n_gt_in_crop": 3,
+          "mean_boundary_iou_all_gt": 0.867324903343529
+        }
+      }
+    },
+    {
+      "id": "right-balloon",
+      "image": "410488422_5f8991f26e_b.jpg",
+      "xyxy": [
+        576,
+        0,
+        1024,
+        400
+      ],
+      "scores": {
+        "proto": {
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.8425324675324676
+        },
+        "roi14": {
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.8186295928500497
+        },
+        "imgsz1024": {
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.863133753788189
+        }
+      }
+    },
+    {
+      "id": "yellow-balloon",
+      "image": "5555705118_3390d70abe_b.jpg",
+      "xyxy": [
+        180,
+        0,
+        620,
+        460
+      ],
+      "scores": {
+        "proto": {
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.8785523047643624
+        },
+        "roi14": {
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.8127231318478395
+        },
+        "imgsz1024": {
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.9102214930270713
+        }
+      }
+    },
+    {
+      "id": "purple-balloon",
+      "image": "24631331976_defa3bb61f_k.jpg",
+      "xyxy": [
+        500,
+        250,
+        1040,
+        880
+      ],
+      "scores": {
+        "proto": {
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.8814448548964368
+        },
+        "roi14": {
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.8688473298727156
+        },
+        "imgsz1024": {
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.9303362768709303
+        }
+      }
+    },
+    {
+      "id": "puffles-cluster",
+      "image": "5603212091_2dfe16ea72_b.jpg",
+      "xyxy": [
+        40,
+        40,
+        750,
+        820
+      ],
+      "scores": {
+        "proto": {
+          "n_gt_in_crop": 7,
+          "mean_boundary_iou_all_gt": 0.6626854042917645
+        },
+        "roi14": {
+          "n_gt_in_crop": 7,
+          "mean_boundary_iou_all_gt": 0.6585280537526028
+        },
+        "imgsz1024": {
+          "n_gt_in_crop": 7,
+          "mean_boundary_iou_all_gt": 0.7565596764575843
+        }
+      }
+    }
+  ],
+  "notes": [
+    "Official proto imgsz=1024 comparison only. Experiment 8 five-method aligned images and summary.json were not rewritten.",
+    "Experiment 9 P2 aligned images and p2-roi/summary.json were not rewritten.",
+    "Experiment 10 heavy-head aligned images and heavy-head/summary.json were not rewritten.",
+    "Experiment 11 Dice+BCE aligned images and dice-bce/summary.json were not rewritten.",
+    "Experiment 12 better-box aligned images and better-box/summary.json were not rewritten.",
+    "Experiment 13 proto-hires aligned images and proto-hires/summary.json were not rewritten.",
+    "Experiment 14 data-aug aligned images and data-aug/summary.json were not rewritten.",
+    "Experiment 15 maskiou aligned images and maskiou/summary.json were not rewritten.",
+    "Experiment 16 cascade aligned images and cascade/summary.json were not rewritten.",
+    "Boundary IoU uses the same definition and crops.json as experiment 8.",
+    "Existing Mask mAP numbers for proto and roi14 are not recomputed here.",
+    "This run only raises official 2x proto train/infer imgsz from 640 to 1024 (proto ~256). It does not change the head, mask_ratio, or stack Copy-Paste, P2, a heavier head, Dice+BCE, MaskIoU, Cascade, better-box, PointRend, or 4x proto."
+  ]
+}

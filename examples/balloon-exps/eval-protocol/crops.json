@@ -1,0 +1,87 @@
+{
+  "dataset": "Matterport balloon, Ultralytics YOLO seg format",
+  "split": "val only (13 images / 50 instances). Train images are forbidden.",
+  "coord_space": "original image pixel xyxy, integer, x1,y1 inclusive, x2,y2 exclusive (numpy slicing).",
+  "notes": [
+    "Previous aligned-trio-three-balloons was the full 1024x768 frame of 410488422, letterboxed into a square 477 canvas from an imgsz=640 prediction plot. This protocol uses a tighter balloon-row close-up instead of that full-frame letterbox.",
+    "Previous aligned-zoom-right-balloon was cropped from the same 640-letterbox plot (including a sliver of top pad) and resized to 400x400; mapped back, the content is approximately (576, 0, 1013, 400). This protocol uses the clean original-pixel box (576, 0, 1024, 400).",
+    "Do not reuse the old misaligned 4x4 mosaic 477x477 tiles (e.g. three-balloons-14.jpg actually showed 24631331976)."
+  ],
+  "crops": [
+    {
+      "id": "three-balloons",
+      "image": "410488422_5f8991f26e_b.jpg",
+      "image_size_wh": [
+        1024,
+        768
+      ],
+      "xyxy": [
+        80,
+        0,
+        1024,
+        320
+      ],
+      "why": "Val image previously used as three-balloons. Three large, clearly edged balloons along the top; crop covers all three without the lower torso/TV."
+    },
+    {
+      "id": "right-balloon",
+      "image": "410488422_5f8991f26e_b.jpg",
+      "image_size_wh": [
+        1024,
+        768
+      ],
+      "xyxy": [
+        576,
+        0,
+        1024,
+        400
+      ],
+      "why": "Close-up of the right balloon on the same val image as the previous aligned right-balloon zoom. Coordinates verified by mapping that zoom back to original pixels."
+    },
+    {
+      "id": "yellow-balloon",
+      "image": "5555705118_3390d70abe_b.jpg",
+      "image_size_wh": [
+        683,
+        1024
+      ],
+      "xyxy": [
+        180,
+        0,
+        620,
+        460
+      ],
+      "why": "Val image, one very large yellow balloon with a clean circular contour against a defocused background. Strong test for stair-step edges."
+    },
+    {
+      "id": "purple-balloon",
+      "image": "24631331976_defa3bb61f_k.jpg",
+      "image_size_wh": [
+        1323,
+        2048
+      ],
+      "xyxy": [
+        500,
+        250,
+        1040,
+        880
+      ],
+      "why": "Val image, one large purple balloon with a sharp edge. Appeared in earlier (misaligned mosaic) comparisons; included here with a correct original-pixel crop."
+    },
+    {
+      "id": "puffles-cluster",
+      "image": "5603212091_2dfe16ea72_b.jpg",
+      "image_size_wh": [
+        768,
+        1024
+      ],
+      "xyxy": [
+        40,
+        40,
+        750,
+        820
+      ],
+      "why": "Val image, several overlapping large balloons with clear printed edges. Complements the single-balloon close-ups."
+    }
+  ]
+}

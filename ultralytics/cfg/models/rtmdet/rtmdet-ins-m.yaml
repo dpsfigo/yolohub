@@ -1,0 +1,11 @@
+# Ultralytics 🚀 AGPL-3.0 License - https://ultralytics.com/license
+# Official RTMDet-Ins-M (CSPNeXt-M, no DCN) ported into yolohub as a YOLO subproject.
+# Architecture is built in Python (ultralytics.models.rtmdet_ins), not via parse_model.
+# Preprocess is official keep-ratio Resize + right/bottom Pad 114, BGR Caffe — not YOLO letterbox.
+
+nc: 80 # overridden by the dataset at train time
+task: segment
+type: RTMDetIns
+variant: m
+imgsz: 1024
+strides: [8, 16, 32]

@@ -80,6 +80,10 @@ class YOLO(Model):
             new_instance = YOLOE(path, task=task, verbose=verbose)
         elif yaml and "rtdetr" in path.stem:  # if RT-DETR YAML
             new_instance = RTDETR(path)
+        elif yaml and "rtmdet" in path.stem:  # if RTMDet-Ins YAML
+            from ultralytics import RTMDetIns
+
+            new_instance = RTMDetIns(path, task=task, verbose=verbose)
         else:
             # Continue with default YOLO initialization
             super().__init__(model=model, task=task, verbose=verbose)
@@ -88,6 +92,13 @@ class YOLO(Model):
                 head = BaseBackend.read_metadata(self.model).get("head", "")
             if "RTDETR" in head:  # if RTDETR head
                 new_instance = RTDETR(self)
+            elif type(getattr(self, "model", None)).__name__ in {"RTMDetInsDetector", "RTMDetInsModel"} or (
+                isinstance(getattr(getattr(self, "model", None), "yaml", None), dict)
+                and self.model.yaml.get("type") == "RTMDetIns"
+            ):
+                from ultralytics import RTMDetIns
+
+                new_instance = RTMDetIns(self)
             elif isinstance(self.model, (WorldModel, YOLOEModel)):  # route checkpoints by model, not filename
                 new_instance = (YOLOWorld if isinstance(self.model, WorldModel) else YOLOE)(self)
         if new_instance is not None:

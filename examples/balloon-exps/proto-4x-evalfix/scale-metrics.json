@@ -1,0 +1,237 @@
+{
+  "dataset": "Matterport balloon-seg val, 13 images / 50 instances",
+  "protocol": {
+    "rule": "COCO-style absolute GT mask area at original image resolution",
+    "small": "area < 1024 (32^2)",
+    "medium": "1024 <= area <= 9216 (96^2)",
+    "large": "area > 9216 (96^2)",
+    "not_used_for_binning": [
+      "bbox area",
+      "area / image_area"
+    ],
+    "compatible_with": "eval-protocol LARGE_AREA = 96*96 (experiment 8 large split)"
+  },
+  "notes": [
+    "New report only. Experiment 8 metrics/summary.json, aligned/, and scale-stratified.* were not rewritten."
+  ],
+  "methods": {
+    "proto": {
+      "method": "proto",
+      "title": "官方 proto",
+      "n_gt_total": 50,
+      "n_matched_total": 47,
+      "all": {
+        "n_gt": 50,
+        "n_matched": 47,
+        "recall_at_maskiou50": 0.94,
+        "mean_boundary_iou_all_gt": 0.7163475697274865,
+        "mean_boundary_iou_matched": 0.7620718826888156,
+        "mean_hd95_px_matched": 11.553649850115717,
+        "mean_assd_px_matched": 1.1564711742654372
+      },
+      "bins": {
+        "small": {
+          "n_gt": 2,
+          "n_matched": 0,
+          "recall_at_maskiou50": 0.0,
+          "mean_boundary_iou_all_gt": 0.0,
+          "mean_boundary_iou_matched": null,
+          "mean_hd95_px_matched": null,
+          "mean_assd_px_matched": null
+        },
+        "medium": {
+          "n_gt": 18,
+          "n_matched": 17,
+          "recall_at_maskiou50": 0.9444444444444444,
+          "mean_boundary_iou_all_gt": 0.6911734326100011,
+          "mean_boundary_iou_matched": 0.7318306933517659,
+          "mean_hd95_px_matched": 8.83025082433126,
+          "mean_assd_px_matched": 0.8655131155561298
+        },
+        "large": {
+          "n_gt": 30,
+          "n_matched": 30,
+          "recall_at_maskiou50": 1.0,
+          "mean_boundary_iou_all_gt": 0.779208556646477,
+          "mean_boundary_iou_matched": 0.779208556646477,
+          "mean_hd95_px_matched": 13.096909298060245,
+          "mean_assd_px_matched": 1.3213474075340443
+        }
+      }
+    },
+    "protohires": {
+      "method": "protohires",
+      "title": "官方 proto 320",
+      "n_gt_total": 50,
+      "n_matched_total": 46,
+      "all": {
+        "n_gt": 50,
+        "n_matched": 46,
+        "recall_at_maskiou50": 0.92,
+        "mean_boundary_iou_all_gt": 0.696996307892511,
+        "mean_boundary_iou_matched": 0.7576046824918599,
+        "mean_hd95_px_matched": 11.76812071163685,
+        "mean_assd_px_matched": 1.2080791043774934
+      },
+      "bins": {
+        "small": {
+          "n_gt": 2,
+          "n_matched": 0,
+          "recall_at_maskiou50": 0.0,
+          "mean_boundary_iou_all_gt": 0.0,
+          "mean_boundary_iou_matched": null,
+          "mean_hd95_px_matched": null,
+          "mean_assd_px_matched": null
+        },
+        "medium": {
+          "n_gt": 18,
+          "n_matched": 16,
+          "recall_at_maskiou50": 0.8888888888888888,
+          "mean_boundary_iou_all_gt": 0.6394903546669541,
+          "mean_boundary_iou_matched": 0.7194266490003234,
+          "mean_hd95_px_matched": 8.434661217245313,
+          "mean_assd_px_matched": 0.8709018217053036
+        },
+        "large": {
+          "n_gt": 30,
+          "n_matched": 30,
+          "recall_at_maskiou50": 1.0,
+          "mean_boundary_iou_all_gt": 0.7779663003540128,
+          "mean_boundary_iou_matched": 0.7779663003540128,
+          "mean_hd95_px_matched": 13.545965775312338,
+          "mean_assd_px_matched": 1.3879069884693283
+        }
+      }
+    },
+    "imgsz1024": {
+      "method": "imgsz1024",
+      "title": "官方 proto 1024",
+      "n_gt_total": 50,
+      "n_matched_total": 49,
+      "all": {
+        "n_gt": 50,
+        "n_matched": 49,
+        "recall_at_maskiou50": 0.98,
+        "mean_boundary_iou_all_gt": 0.7999115412577348,
+        "mean_boundary_iou_matched": 0.8162362665895253,
+        "mean_hd95_px_matched": 6.0741377793213776,
+        "mean_assd_px_matched": 0.6555483632269703
+      },
+      "bins": {
+        "small": {
+          "n_gt": 2,
+          "n_matched": 2,
+          "recall_at_maskiou50": 1.0,
+          "mean_boundary_iou_all_gt": 0.6741631799163179,
+          "mean_boundary_iou_matched": 0.6741631799163179,
+          "mean_hd95_px_matched": 1.6905213621651853,
+          "mean_assd_px_matched": 0.30405421864442705
+        },
+        "medium": {
+          "n_gt": 18,
+          "n_matched": 17,
+          "recall_at_maskiou50": 0.9444444444444444,
+          "mean_boundary_iou_all_gt": 0.7461381916185907,
+          "mean_boundary_iou_matched": 0.7900286734785078,
+          "mean_hd95_px_matched": 4.465812094731715,
+          "mean_assd_px_matched": 0.4679728609040919
+        },
+        "large": {
+          "n_gt": 30,
+          "n_matched": 30,
+          "recall_at_maskiou50": 1.0,
+          "mean_boundary_iou_all_gt": 0.8405587751306491,
+          "mean_boundary_iou_matched": 0.8405587751306491,
+          "mean_hd95_px_matched": 7.277763428399266,
+          "mean_assd_px_matched": 0.7852740908487709
+        }
+      }
+    },
+    "4xevalfix": {
+      "method": "4xevalfix",
+      "title": "官方 proto 320（4× 评测修复后重训）",
+      "n_gt_total": 50,
+      "n_matched_total": 46,
+      "all": {
+        "n_gt": 50,
+        "n_matched": 46,
+        "recall_at_maskiou50": 0.92,
+        "mean_boundary_iou_all_gt": 0.7344508840077382,
+        "mean_boundary_iou_matched": 0.7983161782692807,
+        "mean_hd95_px_matched": 7.974644701368851,
+        "mean_assd_px_matched": 0.8797569386331305
+      },
+      "bins": {
+        "small": {
+          "n_gt": 2,
+          "n_matched": 0,
+          "recall_at_maskiou50": 0.0,
+          "mean_boundary_iou_all_gt": 0.0,
+          "mean_boundary_iou_matched": null,
+          "mean_hd95_px_matched": null,
+          "mean_assd_px_matched": null
+        },
+        "medium": {
+          "n_gt": 18,
+          "n_matched": 16,
+          "recall_at_maskiou50": 0.8888888888888888,
+          "mean_boundary_iou_all_gt": 0.6674210018619533,
+          "mean_boundary_iou_matched": 0.7508486270946975,
+          "mean_hd95_px_matched": 5.54062991438337,
+          "mean_assd_px_matched": 0.6314708118452625
+        },
+        "large": {
+          "n_gt": 30,
+          "n_matched": 30,
+          "recall_at_maskiou50": 1.0,
+          "mean_boundary_iou_all_gt": 0.8236322055623918,
+          "mean_boundary_iou_matched": 0.8236322055623918,
+          "mean_hd95_px_matched": 9.272785921094437,
+          "mean_assd_px_matched": 1.0121762062533268
+        }
+      }
+    }
+  },
+  "closeups": [
+    {
+      "crop": "three-balloons",
+      "n_gt": 3,
+      "proto": 0.8409875174195659,
+      "protohires": 0.8609733137094165,
+      "imgsz1024": 0.867324903343529,
+      "4xevalfix": 0.8711198781394863
+    },
+    {
+      "crop": "right-balloon",
+      "n_gt": 1,
+      "proto": 0.8425324675324676,
+      "protohires": 0.8761555759140501,
+      "imgsz1024": 0.863133753788189,
+      "4xevalfix": 0.8789803628513306
+    },
+    {
+      "crop": "yellow-balloon",
+      "n_gt": 1,
+      "proto": 0.8785523047643624,
+      "protohires": 0.8893461214438468,
+      "imgsz1024": 0.9102214930270713,
+      "4xevalfix": 0.9181959461693615
+    },
+    {
+      "crop": "purple-balloon",
+      "n_gt": 1,
+      "proto": 0.8814448548964368,
+      "protohires": 0.9129638045533842,
+      "imgsz1024": 0.9303362768709303,
+      "4xevalfix": 0.9313390736342043
+    },
+    {
+      "crop": "puffles-cluster",
+      "n_gt": 7,
+      "proto": 0.676406510148144,
+      "protohires": 0.638297178825642,
+      "imgsz1024": 0.7600898669225197,
+      "4xevalfix": 0.705738284265242
+    }
+  ]
+}

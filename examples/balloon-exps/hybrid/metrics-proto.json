@@ -1,0 +1,315 @@
+{
+  "method": "proto",
+  "title": "官方 proto 640",
+  "eval": {
+    "kind": "self_written_coco_ap + experiment-8 Boundary IoU",
+    "notes": [
+      "Cannot use trainer.final_eval on a two-model routed set.",
+      "AP is 101-point COCO interpolation on original-resolution boxes/masks, 10 IoU thresholds 0.5:0.95.",
+      "Assignment copies Ultralytics match_predictions (non-scipy, preds sorted by descending confidence).",
+      "GT boxes are tight boxes of the label polygons (same as eval-protocol load_gt_masks).",
+      "Preds come from existing eval-protocol predict(..., conf=0.001, iou=0.7, retina_masks=True).",
+      "Do not mix these AP numbers with results.csv or a later model.val of a single weight."
+    ]
+  },
+  "box": {
+    "mAP50": 0.8734161979417929,
+    "mAP50-95": 0.7233153345909064,
+    "P_at_maxF1": 0.8695192144905647,
+    "R_at_maxF1": 0.7996825799848966,
+    "n_gt": 50,
+    "n_pred": 966,
+    "ap_per_iou": [
+      0.8734161979417929,
+      0.8693136338392288,
+      0.8585962804866931,
+      0.8585962804866931,
+      0.8444138513242234,
+      0.8000689462537354,
+      0.7710041817696095,
+      0.5848950325037282,
+      0.5290311866721404,
+      0.24381775463121885
+    ]
+  },
+  "mask": {
+    "mAP50": 0.8726562840543522,
+    "mAP50-95": 0.5703381696897639,
+    "P_at_maxF1": 0.8695192144905647,
+    "R_at_maxF1": 0.7996825799848966,
+    "n_gt": 50,
+    "n_pred": 966,
+    "ap_per_iou": [
+      0.8726562840543522,
+      0.8594191850361925,
+      0.8200102143769245,
+      0.766430262089699,
+      0.6770136882585791,
+      0.6093403718768375,
+      0.4385785393895492,
+      0.3823010323010323,
+      0.218187675070028,
+      0.05944444444444445
+    ]
+  },
+  "boundary": {
+    "n_gt": 50,
+    "n_matched": 47,
+    "recall_at_maskiou50": 0.94,
+    "mean_boundary_iou_all_gt": 0.7163475697274865,
+    "mean_boundary_iou_matched": 0.7620718826888156,
+    "mean_mask_iou_all_gt": 0.7705403898947091,
+    "mean_mask_iou_matched": 0.8197238190369246,
+    "n_large_gt": 30,
+    "n_large_matched": 30,
+    "mean_boundary_iou_large_all_gt": 0.779208556646477,
+    "by_bin": {
+      "small": {
+        "n_gt": 2,
+        "n_matched": 0,
+        "recall_at_maskiou50": 0.0,
+        "mean_boundary_iou_all_gt": 0.0,
+        "mean_boundary_iou_matched": null,
+        "mean_hd95_px_matched": null,
+        "mean_assd_px_matched": null
+      },
+      "medium": {
+        "n_gt": 18,
+        "n_matched": 17,
+        "recall_at_maskiou50": 0.9444444444444444,
+        "mean_boundary_iou_all_gt": 0.6911734326100011,
+        "mean_boundary_iou_matched": 0.7318306933517659,
+        "mean_hd95_px_matched": 8.83025082433126,
+        "mean_assd_px_matched": 0.8655131155561298
+      },
+      "large": {
+        "n_gt": 30,
+        "n_matched": 30,
+        "recall_at_maskiou50": 1.0,
+        "mean_boundary_iou_all_gt": 0.779208556646477,
+        "mean_boundary_iou_matched": 0.779208556646477,
+        "mean_hd95_px_matched": 13.096909298060245,
+        "mean_assd_px_matched": 1.3213474075340443
+      }
+    }
+  },
+  "per_crop": [
+    {
+      "id": "three-balloons",
+      "image": "410488422_5f8991f26e_b.jpg",
+      "xyxy": [
+        80,
+        0,
+        1024,
+        320
+      ],
+      "n_gt_in_crop": 3,
+      "mean_boundary_iou_all_gt": 0.8409875174195659,
+      "routes": [
+        {
+          "route": null,
+          "reason": null,
+          "conf": 0.9476524591445923
+        },
+        {
+          "route": null,
+          "reason": null,
+          "conf": 0.920628011226654
+        },
+        {
+          "route": null,
+          "reason": null,
+          "conf": 0.9163135886192322
+        }
+      ]
+    },
+    {
+      "id": "right-balloon",
+      "image": "410488422_5f8991f26e_b.jpg",
+      "xyxy": [
+        576,
+        0,
+        1024,
+        400
+      ],
+      "n_gt_in_crop": 1,
+      "mean_boundary_iou_all_gt": 0.8425324675324676,
+      "routes": [
+        {
+          "route": null,
+          "reason": null,
+          "conf": 0.9163135886192322
+        }
+      ]
+    },
+    {
+      "id": "yellow-balloon",
+      "image": "5555705118_3390d70abe_b.jpg",
+      "xyxy": [
+        180,
+        0,
+        620,
+        460
+      ],
+      "n_gt_in_crop": 1,
+      "mean_boundary_iou_all_gt": 0.8785523047643624,
+      "routes": [
+        {
+          "route": null,
+          "reason": null,
+          "conf": 0.9557086229324341
+        }
+      ]
+    },
+    {
+      "id": "purple-balloon",
+      "image": "24631331976_defa3bb61f_k.jpg",
+      "xyxy": [
+        500,
+        250,
+        1040,
+        880
+      ],
+      "n_gt_in_crop": 1,
+      "mean_boundary_iou_all_gt": 0.8814448548964368,
+      "routes": [
+        {
+          "route": null,
+          "reason": null,
+          "conf": 0.9329044818878174
+        }
+      ]
+    },
+    {
+      "id": "puffles-cluster",
+      "image": "5603212091_2dfe16ea72_b.jpg",
+      "xyxy": [
+        40,
+        40,
+        750,
+        820
+      ],
+      "n_gt_in_crop": 7,
+      "mean_boundary_iou_all_gt": 0.6626854042917645,
+      "routes": [
+        {
+          "route": null,
+          "reason": null,
+          "conf": 0.9222455620765686
+        },
+        {
+          "route": null,
+          "reason": null,
+          "conf": 0.0016014581779018044
+        },
+        {
+          "route": null,
+          "reason": null,
+          "conf": 0.9316592812538147
+        },
+        {
+          "route": null,
+          "reason": null,
+          "conf": 0.9408180117607117
+        },
+        {
+          "route": null,
+          "reason": null,
+          "conf": 0.006911918055266142
+        },
+        {
+          "route": null,
+          "reason": null,
+          "conf": 0.8997145295143127
+        },
+        {
+          "route": null,
+          "reason": null,
+          "conf": 0.008130228146910667
+        }
+      ]
+    }
+  ],
+  "per_image": [
+    {
+      "image": "14898532020_ba6199dd22_k",
+      "n_gt": 9,
+      "n_matched": 8,
+      "mean_boundary_iou_all_gt": 0.7008110749718379
+    },
+    {
+      "image": "16335852991_f55de7958d_k",
+      "n_gt": 7,
+      "n_matched": 7,
+      "mean_boundary_iou_all_gt": 0.7985873647936766
+    },
+    {
+      "image": "24631331976_defa3bb61f_k",
+      "n_gt": 1,
+      "n_matched": 1,
+      "mean_boundary_iou_all_gt": 0.8814448548964368
+    },
+    {
+      "image": "2917282960_06beee649a_b",
+      "n_gt": 1,
+      "n_matched": 1,
+      "mean_boundary_iou_all_gt": 0.7088109495295124
+    },
+    {
+      "image": "3800636873_ace2c2795f_b",
+      "n_gt": 1,
+      "n_matched": 1,
+      "mean_boundary_iou_all_gt": 0.9054217295530448
+    },
+    {
+      "image": "3825919971_93fb1ec581_b",
+      "n_gt": 6,
+      "n_matched": 6,
+      "mean_boundary_iou_all_gt": 0.7020016289286034
+    },
+    {
+      "image": "410488422_5f8991f26e_b",
+      "n_gt": 3,
+      "n_matched": 3,
+      "mean_boundary_iou_all_gt": 0.8409875174195659
+    },
+    {
+      "image": "4581425993_72b9b15fc0_b",
+      "n_gt": 1,
+      "n_matched": 1,
+      "mean_boundary_iou_all_gt": 0.8595827268316352
+    },
+    {
+      "image": "4838031651_3e7b5ea5c7_b",
+      "n_gt": 3,
+      "n_matched": 1,
+      "mean_boundary_iou_all_gt": 0.29445384181659745
+    },
+    {
+      "image": "5555705118_3390d70abe_b",
+      "n_gt": 1,
+      "n_matched": 1,
+      "mean_boundary_iou_all_gt": 0.8785523047643624
+    },
+    {
+      "image": "5603212091_2dfe16ea72_b",
+      "n_gt": 7,
+      "n_matched": 7,
+      "mean_boundary_iou_all_gt": 0.6626854042917645
+    },
+    {
+      "image": "6810773040_3d81036d05_k",
+      "n_gt": 4,
+      "n_matched": 4,
+      "mean_boundary_iou_all_gt": 0.7388966235997332
+    },
+    {
+      "image": "8053085540_a72bd21a64_k",
+      "n_gt": 6,
+      "n_matched": 6,
+      "mean_boundary_iou_all_gt": 0.7455727527959443
+    }
+  ],
+  "weights": "/Users/figo/cv/yolohub/runs/segment/balloon-proto-seg/weights/best.pt",
+  "imgsz": 640
+}

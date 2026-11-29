@@ -157,6 +157,9 @@ wandb/
 weights/
 *.weights
 *.pt
+*.pth
+*.pth.gz
+work_dirs/
 *.ts
 *.pb
 *.onnx

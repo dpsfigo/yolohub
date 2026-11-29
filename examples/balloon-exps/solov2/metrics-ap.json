@@ -1,0 +1,405 @@
+{
+  "method": "solov2",
+  "title": "SOLOv2 R-50 FPN",
+  "checkpoint": "/Users/figo/cv/yolo26-roi-balloon-exps/solov2/weights/best_state.pth",
+  "device": "mps",
+  "n_pred": 1300,
+  "n_gt": 50,
+  "n_matched": 48,
+  "all_gt_biou": 0.8411191850401507,
+  "ap": {
+    "imgsz1024": {
+      "method": "imgsz1024",
+      "title": "官方 proto 1024",
+      "eval": {
+        "kind": "self_written_coco_ap",
+        "notes": [
+          "Cannot use trainer.final_eval on a Mask R-CNN teacher or a frozen-YOLO + teacher mask-head pipeline.",
+          "AP is 101-point COCO interpolation on original-resolution boxes/masks, 10 IoU thresholds 0.5:0.95.",
+          "Assignment copies Ultralytics match_predictions (non-scipy, preds sorted by descending confidence).",
+          "GT boxes are tight boxes of the label polygons (same as eval-protocol load_gt_masks).",
+          "Official proto 1024 baseline uses existing eval-protocol/preds/imgsz1024 (predict conf=0.001, iou=0.7, retina_masks=True).",
+          "Refine baseline uses existing boundary-refine / eval-protocol/preds/refine (same first-stage boxes).",
+          "YOLO-box + teacher-mask uses the same first-stage boxes/conf and teacher mask-head masks.",
+          "Teacher-alone uses the teacher's own boxes, scores, and masks, score_thresh=0.001, default NMS 0.5.",
+          "Do not mix these AP numbers with historical trainer.final_eval or results.csv."
+        ]
+      },
+      "box": {
+        "mAP50": 0.8904487477944206,
+        "mAP50-95": 0.7526132467801834,
+        "P_at_maxF1": 0.9999146228036547,
+        "R_at_maxF1": 0.76,
+        "n_gt": 50,
+        "n_pred": 591,
+        "ap_per_iou": [
+          0.8904487477944206,
+          0.8869698120959727,
+          0.8824670586136274,
+          0.868171567141459,
+          0.8449866365464552,
+          0.8359606750100717,
+          0.7795667946933931,
+          0.656497745081608,
+          0.5624776679841897,
+          0.3185857628406354
+        ]
+      },
+      "mask": {
+        "mAP50": 0.8934255028270577,
+        "mAP50-95": 0.6947609358988991,
+        "P_at_maxF1": 0.9999146228036547,
+        "R_at_maxF1": 0.76,
+        "n_gt": 50,
+        "n_pred": 591,
+        "ap_per_iou": [
+          0.8934255028270577,
+          0.8830110244585008,
+          0.8786008635687481,
+          0.8786008635687481,
+          0.8141411027685515,
+          0.8136608131577849,
+          0.704265913663801,
+          0.579044696969697,
+          0.340605830753354,
+          0.16225274725274724
+        ]
+      },
+      "n_images": 13
+    },
+    "refine-pidnet": {
+      "method": "refine-pidnet",
+      "title": "PIDNet-S exp 28",
+      "eval": {
+        "kind": "self_written_coco_ap",
+        "notes": [
+          "Cannot use trainer.final_eval on a Mask R-CNN teacher or a frozen-YOLO + teacher mask-head pipeline.",
+          "AP is 101-point COCO interpolation on original-resolution boxes/masks, 10 IoU thresholds 0.5:0.95.",
+          "Assignment copies Ultralytics match_predictions (non-scipy, preds sorted by descending confidence).",
+          "GT boxes are tight boxes of the label polygons (same as eval-protocol load_gt_masks).",
+          "Official proto 1024 baseline uses existing eval-protocol/preds/imgsz1024 (predict conf=0.001, iou=0.7, retina_masks=True).",
+          "Refine baseline uses existing boundary-refine / eval-protocol/preds/refine (same first-stage boxes).",
+          "YOLO-box + teacher-mask uses the same first-stage boxes/conf and teacher mask-head masks.",
+          "Teacher-alone uses the teacher's own boxes, scores, and masks, score_thresh=0.001, default NMS 0.5.",
+          "Do not mix these AP numbers with historical trainer.final_eval or results.csv."
+        ]
+      },
+      "box": {
+        "mAP50": 0.8904487477944206,
+        "mAP50-95": 0.7526132467801834,
+        "P_at_maxF1": 0.9999146228036547,
+        "R_at_maxF1": 0.76,
+        "n_gt": 50,
+        "n_pred": 591,
+        "ap_per_iou": [
+          0.8904487477944206,
+          0.8869698120959727,
+          0.8824670586136274,
+          0.868171567141459,
+          0.8449866365464552,
+          0.8359606750100717,
+          0.7795667946933931,
+          0.656497745081608,
+          0.5624776679841897,
+          0.3185857628406354
+        ]
+      },
+      "mask": {
+        "mAP50": 0.8851231691304243,
+        "mAP50-95": 0.7903984304279398,
+        "P_at_maxF1": 0.9999146228036547,
+        "R_at_maxF1": 0.76,
+        "n_gt": 50,
+        "n_pred": 591,
+        "ap_per_iou": [
+          0.8851231691304243,
+          0.8754294736382001,
+          0.8754294736382001,
+          0.8754294736382001,
+          0.8622321906134606,
+          0.8391198496925777,
+          0.8027479949391902,
+          0.7719454673070134,
+          0.6711626927710463,
+          0.4453645189110844
+        ]
+      },
+      "n_images": 13
+    },
+    "yolo-box-maskrcnn": {
+      "method": "yolo-box-maskrcnn",
+      "title": "YOLO 框 + 教师 mask",
+      "eval": {
+        "kind": "self_written_coco_ap",
+        "notes": [
+          "Cannot use trainer.final_eval on a Mask R-CNN teacher or a frozen-YOLO + teacher mask-head pipeline.",
+          "AP is 101-point COCO interpolation on original-resolution boxes/masks, 10 IoU thresholds 0.5:0.95.",
+          "Assignment copies Ultralytics match_predictions (non-scipy, preds sorted by descending confidence).",
+          "GT boxes are tight boxes of the label polygons (same as eval-protocol load_gt_masks).",
+          "Official proto 1024 baseline uses existing eval-protocol/preds/imgsz1024 (predict conf=0.001, iou=0.7, retina_masks=True).",
+          "Refine baseline uses existing boundary-refine / eval-protocol/preds/refine (same first-stage boxes).",
+          "YOLO-box + teacher-mask uses the same first-stage boxes/conf and teacher mask-head masks.",
+          "Teacher-alone uses the teacher's own boxes, scores, and masks, score_thresh=0.001, default NMS 0.5.",
+          "Do not mix these AP numbers with historical trainer.final_eval or results.csv."
+        ]
+      },
+      "box": {
+        "mAP50": 0.8904487477944206,
+        "mAP50-95": 0.7526132467801834,
+        "P_at_maxF1": 0.9999146228036547,
+        "R_at_maxF1": 0.76,
+        "n_gt": 50,
+        "n_pred": 591,
+        "ap_per_iou": [
+          0.8904487477944206,
+          0.8869698120959727,
+          0.8824670586136274,
+          0.868171567141459,
+          0.8449866365464552,
+          0.8359606750100717,
+          0.7795667946933931,
+          0.656497745081608,
+          0.5624776679841897,
+          0.3185857628406354
+        ]
+      },
+      "mask": {
+        "mAP50": 0.8904487477944206,
+        "mAP50-95": 0.8134619504811743,
+        "P_at_maxF1": 0.9999146228036547,
+        "R_at_maxF1": 0.76,
+        "n_gt": 50,
+        "n_pred": 591,
+        "ap_per_iou": [
+          0.8904487477944206,
+          0.8904487477944206,
+          0.8904487477944206,
+          0.8904487477944206,
+          0.8904487477944206,
+          0.8638750881799574,
+          0.8638750881799574,
+          0.8176448594300909,
+          0.7176959118346443,
+          0.41928481821499064
+        ]
+      },
+      "n_images": 13
+    },
+    "maskrcnn-teacher": {
+      "method": "maskrcnn-teacher",
+      "title": "Mask R-CNN 教师",
+      "eval": {
+        "kind": "self_written_coco_ap",
+        "notes": [
+          "Cannot use trainer.final_eval on a Mask R-CNN teacher or a frozen-YOLO + teacher mask-head pipeline.",
+          "AP is 101-point COCO interpolation on original-resolution boxes/masks, 10 IoU thresholds 0.5:0.95.",
+          "Assignment copies Ultralytics match_predictions (non-scipy, preds sorted by descending confidence).",
+          "GT boxes are tight boxes of the label polygons (same as eval-protocol load_gt_masks).",
+          "Official proto 1024 baseline uses existing eval-protocol/preds/imgsz1024 (predict conf=0.001, iou=0.7, retina_masks=True).",
+          "Refine baseline uses existing boundary-refine / eval-protocol/preds/refine (same first-stage boxes).",
+          "YOLO-box + teacher-mask uses the same first-stage boxes/conf and teacher mask-head masks.",
+          "Teacher-alone uses the teacher's own boxes, scores, and masks, score_thresh=0.001, default NMS 0.5.",
+          "Do not mix these AP numbers with historical trainer.final_eval or results.csv."
+        ]
+      },
+      "box": {
+        "mAP50": 0.95581215152035,
+        "mAP50-95": 0.8442429136189341,
+        "P_at_maxF1": 0.9019307695279323,
+        "R_at_maxF1": 0.9196938491849096,
+        "n_gt": 50,
+        "n_pred": 146,
+        "ap_per_iou": [
+          0.95581215152035,
+          0.95581215152035,
+          0.9359613726762234,
+          0.9168949075575868,
+          0.9168949075575868,
+          0.9168949075575868,
+          0.9168949075575868,
+          0.8946299728071953,
+          0.7368659937926728,
+          0.29576786364220325
+        ]
+      },
+      "mask": {
+        "mAP50": 0.95581215152035,
+        "mAP50-95": 0.8586505112313138,
+        "P_at_maxF1": 0.9019307695279323,
+        "R_at_maxF1": 0.9196938491849096,
+        "n_gt": 50,
+        "n_pred": 146,
+        "ap_per_iou": [
+          0.95581215152035,
+          0.95581215152035,
+          0.95581215152035,
+          0.95581215152035,
+          0.9359613726762234,
+          0.9359613726762234,
+          0.9168949075575868,
+          0.8330945261644148,
+          0.7081053740035821,
+          0.43323895315370725
+        ]
+      },
+      "n_images": 13
+    },
+    "solov2": {
+      "method": "solov2",
+      "title": "SOLOv2 R-50 FPN",
+      "eval": {
+        "kind": "self_written_coco_ap",
+        "notes": [
+          "Cannot use trainer.final_eval on a Mask R-CNN teacher or a frozen-YOLO + teacher mask-head pipeline.",
+          "AP is 101-point COCO interpolation on original-resolution boxes/masks, 10 IoU thresholds 0.5:0.95.",
+          "Assignment copies Ultralytics match_predictions (non-scipy, preds sorted by descending confidence).",
+          "GT boxes are tight boxes of the label polygons (same as eval-protocol load_gt_masks).",
+          "Official proto 1024 baseline uses existing eval-protocol/preds/imgsz1024 (predict conf=0.001, iou=0.7, retina_masks=True).",
+          "Refine baseline uses existing boundary-refine / eval-protocol/preds/refine (same first-stage boxes).",
+          "YOLO-box + teacher-mask uses the same first-stage boxes/conf and teacher mask-head masks.",
+          "Teacher-alone uses the teacher's own boxes, scores, and masks, score_thresh=0.001, default NMS 0.5.",
+          "Do not mix these AP numbers with historical trainer.final_eval or results.csv."
+        ]
+      },
+      "box": {
+        "mAP50": 0.843551594091231,
+        "mAP50-95": 0.6600279539903429,
+        "P_at_maxF1": 0.9514448071951315,
+        "R_at_maxF1": 0.8,
+        "n_gt": 50,
+        "n_pred": 1300,
+        "ap_per_iou": [
+          0.843551594091231,
+          0.8255488274687359,
+          0.8018798072707802,
+          0.7961257955838654,
+          0.7684020326602269,
+          0.7224537108939117,
+          0.653765320417488,
+          0.5151192226002803,
+          0.44513900149625274,
+          0.22829422742065544
+        ]
+      },
+      "mask": {
+        "mAP50": 0.8805845041344585,
+        "mAP50-95": 0.745180029836304,
+        "P_at_maxF1": 0.8627286773155082,
+        "R_at_maxF1": 0.88,
+        "n_gt": 50,
+        "n_pred": 1300,
+        "ap_per_iou": [
+          0.8805845041344585,
+          0.8412998593825587,
+          0.8412998593825587,
+          0.8397209120141376,
+          0.8241098142963013,
+          0.8004393297601635,
+          0.7322942692584635,
+          0.6774250751057573,
+          0.582413424511043,
+          0.43221325051759835
+        ]
+      },
+      "n_images": 13
+    }
+  },
+  "closeups": [
+    {
+      "crop": "three-balloons",
+      "imgsz1024": 0.867324903343529,
+      "refine-pidnet": 0.9223382550316431,
+      "yolo-box-maskrcnn": 0.9027296205716949,
+      "maskrcnn-teacher": 0.9040758474670293,
+      "refine": 0.8702774811603463,
+      "refine256": 0.9001227603795025,
+      "refine-pidnet-guidemask": 0.9251862145203872,
+      "solov2": 0.9239670738658895
+    },
+    {
+      "crop": "right-balloon",
+      "imgsz1024": 0.863133753788189,
+      "refine-pidnet": 0.899180155560227,
+      "yolo-box-maskrcnn": 0.8684329803452965,
+      "maskrcnn-teacher": 0.8651310367562222,
+      "refine": 0.8777162686937123,
+      "refine256": 0.8902752445697231,
+      "refine-pidnet-guidemask": 0.9143400211193242,
+      "solov2": 0.8853683990816114
+    },
+    {
+      "crop": "yellow-balloon",
+      "imgsz1024": 0.9102214930270713,
+      "refine-pidnet": 0.9114728326728457,
+      "yolo-box-maskrcnn": 0.9106955724390883,
+      "maskrcnn-teacher": 0.9132065539251168,
+      "refine": 0.9030620599312265,
+      "refine256": 0.9277332095736922,
+      "refine-pidnet-guidemask": 0.9096989966555183,
+      "solov2": 0.9073825063133384
+    },
+    {
+      "crop": "purple-balloon",
+      "imgsz1024": 0.9303362768709303,
+      "refine-pidnet": 0.9210327063259943,
+      "yolo-box-maskrcnn": 0.9426090861462465,
+      "maskrcnn-teacher": 0.9481747654558575,
+      "refine": 0.9357907253269917,
+      "refine256": 0.9311962820073585,
+      "refine-pidnet-guidemask": 0.9420423044473907,
+      "solov2": 0.9454685215608845
+    },
+    {
+      "crop": "puffles-cluster",
+      "imgsz1024": 0.7600898669225197,
+      "refine-pidnet": 0.8849155400977388,
+      "yolo-box-maskrcnn": 0.9053891735372386,
+      "maskrcnn-teacher": 0.9099309756001298,
+      "refine": 0.8317476419198065,
+      "refine256": 0.8687050806377421,
+      "refine-pidnet-guidemask": 0.8925586174079436,
+      "solov2": 0.9165758189360809
+    }
+  ],
+  "scale": {
+    "all": {
+      "n_gt": 50,
+      "n_matched": 48,
+      "recall_at_maskiou50": 0.96,
+      "mean_boundary_iou_all_gt": 0.8411191850401507,
+      "mean_boundary_iou_matched": 0.8761658177501571,
+      "mean_hd95_px_matched": 4.985210576728698,
+      "mean_assd_px_matched": 0.8151793454388235
+    },
+    "bins": {
+      "small": {
+        "n_gt": 2,
+        "n_matched": 1,
+        "recall_at_maskiou50": 0.5,
+        "mean_boundary_iou_all_gt": 0.32142857142857145,
+        "mean_boundary_iou_matched": 0.6428571428571429,
+        "mean_hd95_px_matched": 2.0,
+        "mean_assd_px_matched": 0.2998037136609894
+      },
+      "medium": {
+        "n_gt": 18,
+        "n_matched": 17,
+        "recall_at_maskiou50": 0.9444444444444444,
+        "mean_boundary_iou_all_gt": 0.754828608904988,
+        "mean_boundary_iou_matched": 0.7992302917817521,
+        "mean_hd95_px_matched": 10.703833435022098,
+        "mean_assd_px_matched": 1.956509349308233
+      },
+      "large": {
+        "n_gt": 30,
+        "n_matched": 30,
+        "recall_at_maskiou50": 1.0,
+        "mean_boundary_iou_all_gt": 0.9275395716286869,
+        "mean_boundary_iou_matched": 0.9275395716286869,
+        "mean_hd95_px_matched": 1.8441646429200627,
+        "mean_assd_px_matched": 0.18560486430541961
+      }
+    }
+  },
+  "box_source": "axis-aligned boxes from predicted masks (SOLOv2 is box-free; official instance bboxes were all zeros)"
+}

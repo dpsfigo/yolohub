@@ -1,0 +1,19 @@
+{
+  "n_gt_instances": 50,
+  "n_matched": 49,
+  "mean_boundary_iou_all_gt": 0.8780502103066982,
+  "first_stage_weights": "/Users/figo/cv/yolohub-imgsz-1024/runs/segment/balloon-proto-imgsz-1024/weights/best.pt",
+  "first_stage_preds": "/Users/figo/cv/yolo26-roi-balloon-exps/eval-protocol/preds/imgsz1024",
+  "refiner_weights": "/Users/figo/cv/yolo26-roi-balloon-exps/boundary-refine-pidnet/weights/best.pt",
+  "crop_size": 256,
+  "box_expand": 0.125,
+  "in_channels": 3,
+  "yolo_predict_rerun_on_val": false,
+  "yolo_boxes_unchanged": true,
+  "yolo_conf_unchanged": true,
+  "n_yolo_boxes": 591,
+  "n_refined": 556,
+  "n_passthrough_coarse": 35,
+  "device": "mps",
+  "arch": "official-XuJiacong-PIDNet-S"
+}

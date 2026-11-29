@@ -1,0 +1,68 @@
+{
+  "method": "refine-pidnet-guidemask",
+  "title": "YOLO 框外扩 + PIDNet-S 引导 mask",
+  "notes": [
+    "New method file only. Experiment 8 summary.json / aligned / scale-stratified.* and experiment 24 / 26 / 27 / 28 metric files were not rewritten.",
+    "AP is self-written 101-point COCO; do not mix with trainer.final_eval."
+  ],
+  "box": {
+    "mAP50": 0.8904487477944206,
+    "mAP50-95": 0.7526132467801834,
+    "P_at_maxF1": 0.9999146228036547,
+    "R_at_maxF1": 0.76,
+    "n_gt": 50,
+    "n_pred": 591,
+    "ap_per_iou": [
+      0.8904487477944206,
+      0.8869698120959727,
+      0.8824670586136274,
+      0.868171567141459,
+      0.8449866365464552,
+      0.8359606750100717,
+      0.7795667946933931,
+      0.656497745081608,
+      0.5624776679841897,
+      0.3185857628406354
+    ]
+  },
+  "mask": {
+    "mAP50": 0.8934255028270577,
+    "mAP50-95": 0.7866989587245496,
+    "P_at_maxF1": 0.9999146228036547,
+    "R_at_maxF1": 0.76,
+    "n_gt": 50,
+    "n_pred": 591,
+    "ap_per_iou": [
+      0.8934255028270577,
+      0.8934255028270577,
+      0.8934255028270577,
+      0.8904487477944206,
+      0.8594649272902046,
+      0.8210211172328088,
+      0.8210211172328088,
+      0.7732436990433258,
+      0.6038655014727865,
+      0.4176479686979687
+    ]
+  },
+  "biou": {
+    "n_gt_instances": 50,
+    "n_matched": 49,
+    "mean_boundary_iou_all_gt": 0.8758689124329468,
+    "first_stage_weights": "/Users/figo/cv/yolohub-imgsz-1024/runs/segment/balloon-proto-imgsz-1024/weights/best.pt",
+    "first_stage_preds": "/Users/figo/cv/yolo26-roi-balloon-exps/eval-protocol/preds/imgsz1024",
+    "refiner_weights": "/Users/figo/cv/yolo26-roi-balloon-exps/boundary-refine-pidnet-guidemask/weights/best.pt",
+    "crop_size": 256,
+    "box_expand": 0.125,
+    "in_channels": 3,
+    "guide": "residual_add_after_first_stem_conv_bn_relu",
+    "yolo_predict_rerun_on_val": false,
+    "yolo_boxes_unchanged": true,
+    "yolo_conf_unchanged": true,
+    "n_yolo_boxes": 591,
+    "n_refined": 556,
+    "n_passthrough_coarse": 35,
+    "device": "mps",
+    "arch": "official-XuJiacong-PIDNet-S + zero-init coarse-mask residual adapter"
+  }
+}

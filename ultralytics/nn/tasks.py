@@ -72,6 +72,7 @@ from ultralytics.nn.modules import (
     Segment,
     Segment26,
     Segment26RoI,
+    Segment26RoIPR,
     SemanticSegment,
     TorchVision,
     WorldDetect,
@@ -2213,6 +2214,7 @@ def parse_model(d, ch, verbose=True):
                 Segment,
                 Segment26,
                 Segment26RoI,
+                Segment26RoIPR,
                 YOLOESegment,
                 YOLOESegment26,
                 Pose,
@@ -2222,7 +2224,7 @@ def parse_model(d, ch, verbose=True):
             }
         ):
             args.extend([reg_max, end2end, [ch[x] for x in f]])
-            if m is Segment or m is YOLOESegment or m is Segment26 or m is YOLOESegment26 or m is Segment26RoI:
+            if m is Segment or m is YOLOESegment or m is Segment26 or m is YOLOESegment26 or m is Segment26RoI or m is Segment26RoIPR:
                 args[2] = make_divisible(min(args[2], max_channels) * width, 8)
             if m in {
                 Detect,
@@ -2230,6 +2232,7 @@ def parse_model(d, ch, verbose=True):
                 Segment,
                 Segment26,
                 Segment26RoI,
+                Segment26RoIPR,
                 YOLOESegment,
                 YOLOESegment26,
                 Pose,
@@ -2360,7 +2363,7 @@ def guess_model_task(model):
         for m in model.modules():
             if isinstance(m, SemanticSegment):
                 return "semantic"
-            elif isinstance(m, (Segment, YOLOESegment, Segment26RoI)):
+            elif isinstance(m, (Segment, YOLOESegment, Segment26RoI, Segment26RoIPR)):
                 return "segment"
             elif isinstance(m, Classify):
                 return "classify"

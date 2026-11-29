@@ -1,0 +1,5 @@
+This directory contains a pure-PyTorch port of RTMDet-Ins and supporting
+modules from OpenMMLab MMDetection 3.3.0 (commit cfd5d3a), mmcv ConvModule,
+and mmengine ExpMomentumEMA. Those portions are licensed under Apache 2.0.
+See https://github.com/open-mmlab/mmdetection and the per-file copyright
+headers. Ultralytics-authored wrappers use the repository AGPL-3.0 license.
