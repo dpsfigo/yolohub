@@ -1,0 +1,254 @@
+{
+  "method": "proto_savgol",
+  "title": "官方 proto 640 + 等值线 + Savitzky-Golay",
+  "eval": {
+    "kind": "self_written_coco_ap + experiment-8 Boundary IoU",
+    "notes": [
+      "Cannot use trainer.final_eval on a custom decoder.",
+      "AP is 101-point COCO interpolation on original-resolution boxes/masks, 10 IoU thresholds 0.5:0.95.",
+      "Assignment copies Ultralytics match_predictions (non-scipy, preds sorted by descending confidence).",
+      "Default-decode baselines are produced in the same predict pass (retina_masks=True, official process_mask_native / paste_roi_masks) and scored with this same evaluator.",
+      "Do not mix these AP numbers with historical trainer.final_eval or results.csv."
+    ]
+  },
+  "box": {
+    "mAP50": 0.8734161979417929,
+    "mAP50-95": 0.7233153345909064,
+    "P_at_maxF1": 0.8695192144905647,
+    "R_at_maxF1": 0.7996825799848966,
+    "n_gt": 50,
+    "n_pred": 966,
+    "ap_per_iou": [
+      0.8734161979417929,
+      0.8693136338392288,
+      0.8585962804866931,
+      0.8585962804866931,
+      0.8444138513242234,
+      0.8000689462537354,
+      0.7710041817696095,
+      0.5848950325037282,
+      0.5290311866721404,
+      0.24381775463121885
+    ]
+  },
+  "mask": {
+    "mAP50": 0.6686796368164798,
+    "mAP50-95": 0.44389091540627845,
+    "P_at_maxF1": 0.6955448338113176,
+    "R_at_maxF1": 0.6396825799848965,
+    "n_gt": 50,
+    "n_pred": 966,
+    "ap_per_iou": [
+      0.6686796368164798,
+      0.6459285050543979,
+      0.6220182437194389,
+      0.5617644625294598,
+      0.5225118845623755,
+      0.5100585650908231,
+      0.3860030510950038,
+      0.2852424242424243,
+      0.19503571428571428,
+      0.04166666666666667
+    ]
+  },
+  "boundary": {
+    "n_gt": 50,
+    "n_matched": 42,
+    "recall_at_maskiou50": 0.84,
+    "mean_boundary_iou_all_gt": 0.6042729142005523,
+    "mean_boundary_iou_matched": 0.7193725169054194,
+    "mean_mask_iou_all_gt": 0.6669353411325234,
+    "mean_mask_iou_matched": 0.793970644205385,
+    "n_large_gt": 30,
+    "n_large_matched": 29,
+    "mean_boundary_iou_large_all_gt": 0.7216729835409397,
+    "by_bin": {
+      "small": {
+        "n_gt": 2,
+        "n_matched": 0,
+        "recall_at_maskiou50": 0.0,
+        "mean_boundary_iou_all_gt": 0.0,
+        "mean_boundary_iou_matched": null,
+        "mean_hd95_px_matched": null,
+        "mean_assd_px_matched": null
+      },
+      "medium": {
+        "n_gt": 18,
+        "n_matched": 13,
+        "recall_at_maskiou50": 0.7222222222222222,
+        "mean_boundary_iou_all_gt": 0.4757475668777459,
+        "mean_boundary_iou_matched": 0.6587274002922635,
+        "mean_hd95_px_matched": 12.122662343298186,
+        "mean_assd_px_matched": 1.4250581625775343
+      },
+      "large": {
+        "n_gt": 30,
+        "n_matched": 29,
+        "recall_at_maskiou50": 0.9666666666666667,
+        "mean_boundary_iou_all_gt": 0.7216729835409397,
+        "mean_boundary_iou_matched": 0.7465582588354549,
+        "mean_hd95_px_matched": 14.272508226029926,
+        "mean_assd_px_matched": 1.501208494010895
+      }
+    }
+  },
+  "per_crop": [
+    {
+      "id": "three-balloons",
+      "image": "410488422_5f8991f26e_b.jpg",
+      "xyxy": [
+        80,
+        0,
+        1024,
+        320
+      ],
+      "n_gt_in_crop": 3,
+      "mean_boundary_iou_all_gt": 0.8123662826064617
+    },
+    {
+      "id": "right-balloon",
+      "image": "410488422_5f8991f26e_b.jpg",
+      "xyxy": [
+        576,
+        0,
+        1024,
+        400
+      ],
+      "n_gt_in_crop": 1,
+      "mean_boundary_iou_all_gt": 0.8275318374772589
+    },
+    {
+      "id": "yellow-balloon",
+      "image": "5555705118_3390d70abe_b.jpg",
+      "xyxy": [
+        180,
+        0,
+        620,
+        460
+      ],
+      "n_gt_in_crop": 1,
+      "mean_boundary_iou_all_gt": 0.8164198265334878
+    },
+    {
+      "id": "purple-balloon",
+      "image": "24631331976_defa3bb61f_k.jpg",
+      "xyxy": [
+        500,
+        250,
+        1040,
+        880
+      ],
+      "n_gt_in_crop": 1,
+      "mean_boundary_iou_all_gt": 0.8273270108886547
+    },
+    {
+      "id": "puffles-cluster",
+      "image": "5603212091_2dfe16ea72_b.jpg",
+      "xyxy": [
+        40,
+        40,
+        750,
+        820
+      ],
+      "n_gt_in_crop": 7,
+      "mean_boundary_iou_all_gt": 0.6222734268821327
+    }
+  ],
+  "per_image": [
+    {
+      "image": "14898532020_ba6199dd22_k",
+      "n_gt": 9,
+      "n_matched": 8,
+      "mean_boundary_iou_all_gt": 0.6471870903107746
+    },
+    {
+      "image": "16335852991_f55de7958d_k",
+      "n_gt": 7,
+      "n_matched": 7,
+      "mean_boundary_iou_all_gt": 0.7536370960266906
+    },
+    {
+      "image": "24631331976_defa3bb61f_k",
+      "n_gt": 1,
+      "n_matched": 1,
+      "mean_boundary_iou_all_gt": 0.8273270108886547
+    },
+    {
+      "image": "2917282960_06beee649a_b",
+      "n_gt": 1,
+      "n_matched": 1,
+      "mean_boundary_iou_all_gt": 0.67407033484772
+    },
+    {
+      "image": "3800636873_ace2c2795f_b",
+      "n_gt": 1,
+      "n_matched": 1,
+      "mean_boundary_iou_all_gt": 0.8666059799733912
+    },
+    {
+      "image": "3825919971_93fb1ec581_b",
+      "n_gt": 6,
+      "n_matched": 6,
+      "mean_boundary_iou_all_gt": 0.6836457796250958
+    },
+    {
+      "image": "410488422_5f8991f26e_b",
+      "n_gt": 3,
+      "n_matched": 3,
+      "mean_boundary_iou_all_gt": 0.8123662826064617
+    },
+    {
+      "image": "4581425993_72b9b15fc0_b",
+      "n_gt": 1,
+      "n_matched": 1,
+      "mean_boundary_iou_all_gt": 0.9016918610471518
+    },
+    {
+      "image": "4838031651_3e7b5ea5c7_b",
+      "n_gt": 3,
+      "n_matched": 1,
+      "mean_boundary_iou_all_gt": 0.28309112582109613
+    },
+    {
+      "image": "5555705118_3390d70abe_b",
+      "n_gt": 1,
+      "n_matched": 1,
+      "mean_boundary_iou_all_gt": 0.8164198265334878
+    },
+    {
+      "image": "5603212091_2dfe16ea72_b",
+      "n_gt": 7,
+      "n_matched": 7,
+      "mean_boundary_iou_all_gt": 0.6222734268821327
+    },
+    {
+      "image": "6810773040_3d81036d05_k",
+      "n_gt": 4,
+      "n_matched": 2,
+      "mean_boundary_iou_all_gt": 0.2950747697288784
+    },
+    {
+      "image": "8053085540_a72bd21a64_k",
+      "n_gt": 6,
+      "n_matched": 3,
+      "mean_boundary_iou_all_gt": 0.35048787360495276
+    }
+  ],
+  "weights": "/Users/figo/cv/yolohub/runs/segment/balloon-proto-seg/weights/best.pt",
+  "imgsz": 640,
+  "kind": "proto",
+  "iso_rules": {
+    "level": 0,
+    "tool": "skimage.measure.find_contours, fully_connected=low",
+    "grid": "native proto (imgsz/4) or native RoI mask logits (28x28), not after bilinear upsample",
+    "pad": "1-pixel strongly negative pad so border blobs close",
+    "raster": "fill CCW/positive shoelace as foreground, CW as holes, then crop to the detection box"
+  },
+  "savgol_rules": {
+    "filter": "scipy.signal.savgol_filter",
+    "polyorder": 3,
+    "window": "odd, max(5, min(21, round(n*0.08))), skipped if too short",
+    "mode": "wrap (periodic, closed contours)",
+    "applied_to": "the same experiment-20 isolines, before rasterization"
+  }
+}

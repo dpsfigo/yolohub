@@ -1,0 +1,73 @@
+wrote /Users/figo/cv/yolo26-roi-balloon-exps/eval-protocol/aligned/three-balloons.jpg
+wrote /Users/figo/cv/yolo26-roi-balloon-exps/eval-protocol/aligned/right-balloon.jpg
+wrote /Users/figo/cv/yolo26-roi-balloon-exps/eval-protocol/aligned/yellow-balloon.jpg
+wrote /Users/figo/cv/yolo26-roi-balloon-exps/eval-protocol/aligned/purple-balloon.jpg
+wrote /Users/figo/cv/yolo26-roi-balloon-exps/eval-protocol/aligned/puffles-cluster.jpg
+WROTE /Users/figo/cv/yolo26-roi-balloon-exps/eval-protocol/metrics/summary.json
+[
+  {
+    "method": "proto",
+    "title": "官方 proto",
+    "weights": "/Users/figo/cv/yolohub/runs/segment/balloon-proto-seg/weights/best.pt",
+    "n_matched": 47,
+    "recall_at_maskiou50": 0.94,
+    "mean_boundary_iou_all_gt": 0.7163475697274865,
+    "mean_boundary_iou_matched": 0.7620718826888156,
+    "mean_mask_iou_all_gt": 0.7705403898947091,
+    "mean_mask_iou_matched": 0.8197238190369246,
+    "n_large_gt": 30,
+    "mean_boundary_iou_large_all_gt": 0.779208556646477
+  },
+  {
+    "method": "roi14",
+    "title": "RoI joint 14/28",
+    "weights": "/Users/figo/cv/yolohub/runs/segment/balloon-roi-joint/weights/best.pt",
+    "n_matched": 46,
+    "recall_at_maskiou50": 0.92,
+    "mean_boundary_iou_all_gt": 0.7464843454787663,
+    "mean_boundary_iou_matched": 0.8113960276943112,
+    "mean_mask_iou_all_gt": 0.7943117514617022,
+    "mean_mask_iou_matched": 0.8633823385453286,
+    "n_large_gt": 30,
+    "mean_boundary_iou_large_all_gt": 0.8251086572809853
+  },
+  {
+    "method": "roi28",
+    "title": "RoI 28/56",
+    "weights": "/Users/figo/cv/yolohub/runs/segment/balloon-roi-28/weights/best.pt",
+    "n_matched": 46,
+    "recall_at_maskiou50": 0.92,
+    "mean_boundary_iou_all_gt": 0.7051329006477259,
+    "mean_boundary_iou_matched": 0.7664488050518762,
+    "mean_mask_iou_all_gt": 0.7629198008861158,
+    "mean_mask_iou_matched": 0.8292606531370824,
+    "n_large_gt": 30,
+    "mean_boundary_iou_large_all_gt": 0.7695548137665286
+  },
+  {
+    "method": "pointrend",
+    "title": "轻量 PointRend",
+    "weights": "/Users/figo/cv/yolohub/runs/segment/balloon-roi-pointrend/weights/best.pt",
+    "n_matched": 44,
+    "recall_at_maskiou50": 0.88,
+    "mean_boundary_iou_all_gt": 0.6581782309923123,
+    "mean_boundary_iou_matched": 0.7479298079458094,
+    "mean_mask_iou_all_gt": 0.7139405721112196,
+    "mean_mask_iou_matched": 0.8112961046718404,
+    "n_large_gt": 30,
+    "mean_boundary_iou_large_all_gt": 0.745583037779996
+  },
+  {
+    "method": "smooth",
+    "title": "14/28 + smooth paste",
+    "weights": "/Users/figo/cv/yolohub/runs/segment/balloon-roi-joint/weights/best.pt",
+    "n_matched": 46,
+    "recall_at_maskiou50": 0.92,
+    "mean_boundary_iou_all_gt": 0.7462935249968736,
+    "mean_boundary_iou_matched": 0.8111886141270365,
+    "mean_mask_iou_all_gt": 0.7949026632196348,
+    "mean_mask_iou_matched": 0.8640246339343858,
+    "n_large_gt": 30,
+    "mean_boundary_iou_large_all_gt": 0.8241367950225885
+  }
+]

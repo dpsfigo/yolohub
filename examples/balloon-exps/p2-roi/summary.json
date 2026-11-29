@@ -1,0 +1,171 @@
+{
+  "dataset": "Matterport balloon-seg val, 13 images / 50 instances",
+  "table": [
+    {
+      "method": "proto",
+      "title": "官方 proto",
+      "weights": "/Users/figo/cv/yolohub/runs/segment/balloon-proto-seg/weights/best.pt",
+      "n_matched": 47,
+      "recall_at_maskiou50": 0.94,
+      "mean_boundary_iou_all_gt": 0.7163475697274865,
+      "mean_boundary_iou_matched": 0.7620718826888156,
+      "mean_mask_iou_all_gt": 0.7705403898947091,
+      "mean_mask_iou_matched": 0.8197238190369246,
+      "n_large_gt": 30,
+      "mean_boundary_iou_large_all_gt": 0.779208556646477
+    },
+    {
+      "method": "roi14",
+      "title": "RoI joint 14/28",
+      "weights": "/Users/figo/cv/yolohub/runs/segment/balloon-roi-joint/weights/best.pt",
+      "n_matched": 46,
+      "recall_at_maskiou50": 0.92,
+      "mean_boundary_iou_all_gt": 0.7464843454787663,
+      "mean_boundary_iou_matched": 0.8113960276943112,
+      "mean_mask_iou_all_gt": 0.7943117514617022,
+      "mean_mask_iou_matched": 0.8633823385453286,
+      "n_large_gt": 30,
+      "mean_boundary_iou_large_all_gt": 0.8251086572809853
+    },
+    {
+      "method": "p2",
+      "title": "RoI P2 14/28",
+      "weights": "/Users/figo/cv/yolohub-roi-p2/runs/segment/balloon-roi-p2/weights/best.pt",
+      "n_matched": 45,
+      "recall_at_maskiou50": 0.9,
+      "mean_boundary_iou_all_gt": 0.7186824324807475,
+      "mean_boundary_iou_matched": 0.7985360360897195,
+      "mean_mask_iou_all_gt": 0.7694843526475708,
+      "mean_mask_iou_matched": 0.8549826140528561,
+      "n_large_gt": 30,
+      "mean_boundary_iou_large_all_gt": 0.8023753231130132
+    }
+  ],
+  "per_crop": [
+    {
+      "id": "three-balloons",
+      "image": "410488422_5f8991f26e_b.jpg",
+      "xyxy": [
+        80,
+        0,
+        1024,
+        320
+      ],
+      "scores": {
+        "proto": {
+          "n_gt_in_crop": 3,
+          "mean_boundary_iou_all_gt": 0.8409875174195659
+        },
+        "roi14": {
+          "n_gt_in_crop": 3,
+          "mean_boundary_iou_all_gt": 0.8471169994391058
+        },
+        "p2": {
+          "n_gt_in_crop": 3,
+          "mean_boundary_iou_all_gt": 0.828676029723661
+        }
+      }
+    },
+    {
+      "id": "right-balloon",
+      "image": "410488422_5f8991f26e_b.jpg",
+      "xyxy": [
+        576,
+        0,
+        1024,
+        400
+      ],
+      "scores": {
+        "proto": {
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.8425324675324676
+        },
+        "roi14": {
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.8186295928500497
+        },
+        "p2": {
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.8129171495943408
+        }
+      }
+    },
+    {
+      "id": "yellow-balloon",
+      "image": "5555705118_3390d70abe_b.jpg",
+      "xyxy": [
+        180,
+        0,
+        620,
+        460
+      ],
+      "scores": {
+        "proto": {
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.8785523047643624
+        },
+        "roi14": {
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.8127231318478395
+        },
+        "p2": {
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.8290250291954676
+        }
+      }
+    },
+    {
+      "id": "purple-balloon",
+      "image": "24631331976_defa3bb61f_k.jpg",
+      "xyxy": [
+        500,
+        250,
+        1040,
+        880
+      ],
+      "scores": {
+        "proto": {
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.8814448548964368
+        },
+        "roi14": {
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.8688473298727156
+        },
+        "p2": {
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.8322274483453721
+        }
+      }
+    },
+    {
+      "id": "puffles-cluster",
+      "image": "5603212091_2dfe16ea72_b.jpg",
+      "xyxy": [
+        40,
+        40,
+        750,
+        820
+      ],
+      "scores": {
+        "proto": {
+          "n_gt_in_crop": 7,
+          "mean_boundary_iou_all_gt": 0.6626854042917645
+        },
+        "roi14": {
+          "n_gt_in_crop": 7,
+          "mean_boundary_iou_all_gt": 0.6585280537526028
+        },
+        "p2": {
+          "n_gt_in_crop": 7,
+          "mean_boundary_iou_all_gt": 0.5078431530874303
+        }
+      }
+    }
+  ],
+  "notes": [
+    "P2 comparison only. Experiment 8 five-method aligned images and summary.json were not rewritten.",
+    "Boundary IoU uses the same definition and crops.json as experiment 8.",
+    "Existing Mask mAP numbers for proto and roi14 are not recomputed here."
+  ]
+}

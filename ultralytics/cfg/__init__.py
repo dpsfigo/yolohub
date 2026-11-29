@@ -1151,6 +1151,10 @@ def entrypoint(debug: str = "") -> None:
         from ultralytics import RTDETR
 
         model = RTDETR(model)  # no task argument
+    elif "rtmdet" in stem:
+        from ultralytics import RTMDetIns
+
+        model = RTMDetIns(model, task=task)
     elif "fastsam" in stem:
         from ultralytics import FastSAM
 

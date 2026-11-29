@@ -1,0 +1,1586 @@
+{
+  "dataset": "Matterport balloon-seg val, 13 images / 50 instances",
+  "eval_source": "self-written COCO AP on eval-protocol retina_masks=True preds; experiment-8 all-GT Boundary IoU",
+  "table": [
+    {
+      "method": "proto",
+      "title": "官方 proto 640",
+      "box_mAP50": 0.8734161979417929,
+      "box_mAP50_95": 0.7233153345909064,
+      "mask_mAP50": 0.8726562840543522,
+      "mask_mAP50_95": 0.5703381696897639,
+      "mean_boundary_iou_all_gt": 0.7163475697274865,
+      "n_matched": 47,
+      "n_gt": 50,
+      "by_bin": {
+        "small": {
+          "n_gt": 2,
+          "n_matched": 0,
+          "recall_at_maskiou50": 0.0,
+          "mean_boundary_iou_all_gt": 0.0,
+          "mean_boundary_iou_matched": null,
+          "mean_hd95_px_matched": null,
+          "mean_assd_px_matched": null
+        },
+        "medium": {
+          "n_gt": 18,
+          "n_matched": 17,
+          "recall_at_maskiou50": 0.9444444444444444,
+          "mean_boundary_iou_all_gt": 0.6911734326100011,
+          "mean_boundary_iou_matched": 0.7318306933517659,
+          "mean_hd95_px_matched": 8.83025082433126,
+          "mean_assd_px_matched": 0.8655131155561298
+        },
+        "large": {
+          "n_gt": 30,
+          "n_matched": 30,
+          "recall_at_maskiou50": 1.0,
+          "mean_boundary_iou_all_gt": 0.779208556646477,
+          "mean_boundary_iou_matched": 0.779208556646477,
+          "mean_hd95_px_matched": 13.096909298060245,
+          "mean_assd_px_matched": 1.3213474075340443
+        }
+      },
+      "per_crop": [
+        {
+          "id": "three-balloons",
+          "image": "410488422_5f8991f26e_b.jpg",
+          "xyxy": [
+            80,
+            0,
+            1024,
+            320
+          ],
+          "n_gt_in_crop": 3,
+          "mean_boundary_iou_all_gt": 0.8409875174195659,
+          "routes": [
+            {
+              "route": null,
+              "reason": null,
+              "conf": 0.9476524591445923
+            },
+            {
+              "route": null,
+              "reason": null,
+              "conf": 0.920628011226654
+            },
+            {
+              "route": null,
+              "reason": null,
+              "conf": 0.9163135886192322
+            }
+          ]
+        },
+        {
+          "id": "right-balloon",
+          "image": "410488422_5f8991f26e_b.jpg",
+          "xyxy": [
+            576,
+            0,
+            1024,
+            400
+          ],
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.8425324675324676,
+          "routes": [
+            {
+              "route": null,
+              "reason": null,
+              "conf": 0.9163135886192322
+            }
+          ]
+        },
+        {
+          "id": "yellow-balloon",
+          "image": "5555705118_3390d70abe_b.jpg",
+          "xyxy": [
+            180,
+            0,
+            620,
+            460
+          ],
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.8785523047643624,
+          "routes": [
+            {
+              "route": null,
+              "reason": null,
+              "conf": 0.9557086229324341
+            }
+          ]
+        },
+        {
+          "id": "purple-balloon",
+          "image": "24631331976_defa3bb61f_k.jpg",
+          "xyxy": [
+            500,
+            250,
+            1040,
+            880
+          ],
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.8814448548964368,
+          "routes": [
+            {
+              "route": null,
+              "reason": null,
+              "conf": 0.9329044818878174
+            }
+          ]
+        },
+        {
+          "id": "puffles-cluster",
+          "image": "5603212091_2dfe16ea72_b.jpg",
+          "xyxy": [
+            40,
+            40,
+            750,
+            820
+          ],
+          "n_gt_in_crop": 7,
+          "mean_boundary_iou_all_gt": 0.6626854042917645,
+          "routes": [
+            {
+              "route": null,
+              "reason": null,
+              "conf": 0.9222455620765686
+            },
+            {
+              "route": null,
+              "reason": null,
+              "conf": 0.0016014581779018044
+            },
+            {
+              "route": null,
+              "reason": null,
+              "conf": 0.9316592812538147
+            },
+            {
+              "route": null,
+              "reason": null,
+              "conf": 0.9408180117607117
+            },
+            {
+              "route": null,
+              "reason": null,
+              "conf": 0.006911918055266142
+            },
+            {
+              "route": null,
+              "reason": null,
+              "conf": 0.8997145295143127
+            },
+            {
+              "route": null,
+              "reason": null,
+              "conf": 0.008130228146910667
+            }
+          ]
+        }
+      ],
+      "routing_tally": null
+    },
+    {
+      "method": "imgsz1024",
+      "title": "官方 proto 1024",
+      "box_mAP50": 0.8904487477944206,
+      "box_mAP50_95": 0.7526132467801834,
+      "mask_mAP50": 0.8934255028270577,
+      "mask_mAP50_95": 0.6947609358988991,
+      "mean_boundary_iou_all_gt": 0.7999115412577348,
+      "n_matched": 49,
+      "n_gt": 50,
+      "by_bin": {
+        "small": {
+          "n_gt": 2,
+          "n_matched": 2,
+          "recall_at_maskiou50": 1.0,
+          "mean_boundary_iou_all_gt": 0.6741631799163179,
+          "mean_boundary_iou_matched": 0.6741631799163179,
+          "mean_hd95_px_matched": 1.6905213621651853,
+          "mean_assd_px_matched": 0.30405421864442705
+        },
+        "medium": {
+          "n_gt": 18,
+          "n_matched": 17,
+          "recall_at_maskiou50": 0.9444444444444444,
+          "mean_boundary_iou_all_gt": 0.7461381916185907,
+          "mean_boundary_iou_matched": 0.7900286734785078,
+          "mean_hd95_px_matched": 4.465812094731715,
+          "mean_assd_px_matched": 0.4679728609040919
+        },
+        "large": {
+          "n_gt": 30,
+          "n_matched": 30,
+          "recall_at_maskiou50": 1.0,
+          "mean_boundary_iou_all_gt": 0.8405587751306491,
+          "mean_boundary_iou_matched": 0.8405587751306491,
+          "mean_hd95_px_matched": 7.277763428399266,
+          "mean_assd_px_matched": 0.7852740908487709
+        }
+      },
+      "per_crop": [
+        {
+          "id": "three-balloons",
+          "image": "410488422_5f8991f26e_b.jpg",
+          "xyxy": [
+            80,
+            0,
+            1024,
+            320
+          ],
+          "n_gt_in_crop": 3,
+          "mean_boundary_iou_all_gt": 0.867324903343529,
+          "routes": [
+            {
+              "route": null,
+              "reason": null,
+              "conf": 0.9606724381446838
+            },
+            {
+              "route": null,
+              "reason": null,
+              "conf": 0.9545421600341797
+            },
+            {
+              "route": null,
+              "reason": null,
+              "conf": 0.9593731164932251
+            }
+          ]
+        },
+        {
+          "id": "right-balloon",
+          "image": "410488422_5f8991f26e_b.jpg",
+          "xyxy": [
+            576,
+            0,
+            1024,
+            400
+          ],
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.863133753788189,
+          "routes": [
+            {
+              "route": null,
+              "reason": null,
+              "conf": 0.9593731164932251
+            }
+          ]
+        },
+        {
+          "id": "yellow-balloon",
+          "image": "5555705118_3390d70abe_b.jpg",
+          "xyxy": [
+            180,
+            0,
+            620,
+            460
+          ],
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.9102214930270713,
+          "routes": [
+            {
+              "route": null,
+              "reason": null,
+              "conf": 0.9641022086143494
+            }
+          ]
+        },
+        {
+          "id": "purple-balloon",
+          "image": "24631331976_defa3bb61f_k.jpg",
+          "xyxy": [
+            500,
+            250,
+            1040,
+            880
+          ],
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.9303362768709303,
+          "routes": [
+            {
+              "route": null,
+              "reason": null,
+              "conf": 0.9638099074363708
+            }
+          ]
+        },
+        {
+          "id": "puffles-cluster",
+          "image": "5603212091_2dfe16ea72_b.jpg",
+          "xyxy": [
+            40,
+            40,
+            750,
+            820
+          ],
+          "n_gt_in_crop": 7,
+          "mean_boundary_iou_all_gt": 0.7565596764575843,
+          "routes": [
+            {
+              "route": null,
+              "reason": null,
+              "conf": 0.8764486908912659
+            },
+            {
+              "route": null,
+              "reason": null,
+              "conf": 0.77560955286026
+            },
+            {
+              "route": null,
+              "reason": null,
+              "conf": 0.9359332919120789
+            },
+            {
+              "route": null,
+              "reason": null,
+              "conf": 0.9353892207145691
+            },
+            {
+              "route": null,
+              "reason": null,
+              "conf": 0.11566940695047379
+            },
+            {
+              "route": null,
+              "reason": null,
+              "conf": 0.9178740382194519
+            },
+            {
+              "route": null,
+              "reason": null,
+              "conf": 0.8468917012214661
+            }
+          ]
+        }
+      ],
+      "routing_tally": null
+    },
+    {
+      "method": "roi14",
+      "title": "RoI joint 14/28",
+      "box_mAP50": 0.8036450490599192,
+      "box_mAP50_95": 0.6852084012200684,
+      "mask_mAP50": 0.804453639721064,
+      "mask_mAP50_95": 0.597468058340214,
+      "mean_boundary_iou_all_gt": 0.7464843454787663,
+      "n_matched": 46,
+      "n_gt": 50,
+      "by_bin": {
+        "small": {
+          "n_gt": 2,
+          "n_matched": 0,
+          "recall_at_maskiou50": 0.0,
+          "mean_boundary_iou_all_gt": 0.0,
+          "mean_boundary_iou_matched": null,
+          "mean_hd95_px_matched": null,
+          "mean_assd_px_matched": null
+        },
+        "medium": {
+          "n_gt": 18,
+          "n_matched": 16,
+          "recall_at_maskiou50": 0.8888888888888888,
+          "mean_boundary_iou_all_gt": 0.6983865308615975,
+          "mean_boundary_iou_matched": 0.7856848472192972,
+          "mean_hd95_px_matched": 6.808202530533355,
+          "mean_assd_px_matched": 0.6958388885964785
+        },
+        "large": {
+          "n_gt": 30,
+          "n_matched": 30,
+          "recall_at_maskiou50": 1.0,
+          "mean_boundary_iou_all_gt": 0.8251086572809853,
+          "mean_boundary_iou_matched": 0.8251086572809853,
+          "mean_hd95_px_matched": 6.548515088062164,
+          "mean_assd_px_matched": 0.6171899238475339
+        }
+      },
+      "per_crop": [
+        {
+          "id": "three-balloons",
+          "image": "410488422_5f8991f26e_b.jpg",
+          "xyxy": [
+            80,
+            0,
+            1024,
+            320
+          ],
+          "n_gt_in_crop": 3,
+          "mean_boundary_iou_all_gt": 0.8471169994391058,
+          "routes": [
+            {
+              "route": null,
+              "reason": null,
+              "conf": 0.7726061344146729
+            },
+            {
+              "route": null,
+              "reason": null,
+              "conf": 0.7542703747749329
+            },
+            {
+              "route": null,
+              "reason": null,
+              "conf": 0.0014052812475711107
+            }
+          ]
+        },
+        {
+          "id": "right-balloon",
+          "image": "410488422_5f8991f26e_b.jpg",
+          "xyxy": [
+            576,
+            0,
+            1024,
+            400
+          ],
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.8186295928500497,
+          "routes": [
+            {
+              "route": null,
+              "reason": null,
+              "conf": 0.0014052812475711107
+            }
+          ]
+        },
+        {
+          "id": "yellow-balloon",
+          "image": "5555705118_3390d70abe_b.jpg",
+          "xyxy": [
+            180,
+            0,
+            620,
+            460
+          ],
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.8127231318478395,
+          "routes": [
+            {
+              "route": null,
+              "reason": null,
+              "conf": 0.9906522035598755
+            }
+          ]
+        },
+        {
+          "id": "purple-balloon",
+          "image": "24631331976_defa3bb61f_k.jpg",
+          "xyxy": [
+            500,
+            250,
+            1040,
+            880
+          ],
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.8688473298727156,
+          "routes": [
+            {
+              "route": null,
+              "reason": null,
+              "conf": 0.9759697318077087
+            }
+          ]
+        },
+        {
+          "id": "puffles-cluster",
+          "image": "5603212091_2dfe16ea72_b.jpg",
+          "xyxy": [
+            40,
+            40,
+            750,
+            820
+          ],
+          "n_gt_in_crop": 7,
+          "mean_boundary_iou_all_gt": 0.6585280537526028,
+          "routes": [
+            {
+              "route": null,
+              "reason": null,
+              "conf": 0.9562234878540039
+            },
+            {
+              "route": null,
+              "reason": null,
+              "conf": 0.97185218334198
+            },
+            {
+              "route": null,
+              "reason": null,
+              "conf": 0.9890004396438599
+            },
+            {
+              "route": null,
+              "reason": null,
+              "conf": 0.9650231003761292
+            },
+            {
+              "route": null,
+              "reason": null,
+              "conf": 0.0015115371206775308
+            },
+            {
+              "route": null,
+              "reason": null,
+              "conf": 0.0012207358377054334
+            },
+            {
+              "route": null,
+              "reason": "unmatched",
+              "conf": null
+            }
+          ]
+        }
+      ],
+      "routing_tally": null
+    },
+    {
+      "method": "hybridA",
+      "title": "反向混合 A（proto 640 + RoI 14/28）",
+      "box_mAP50": 0.8876470110266396,
+      "box_mAP50_95": 0.7218348930052542,
+      "mask_mAP50": 0.872067838753213,
+      "mask_mAP50_95": 0.6092661302416774,
+      "mean_boundary_iou_all_gt": 0.7445353508244296,
+      "n_matched": 47,
+      "n_gt": 50,
+      "by_bin": {
+        "small": {
+          "n_gt": 2,
+          "n_matched": 0,
+          "recall_at_maskiou50": 0.0,
+          "mean_boundary_iou_all_gt": 0.0,
+          "mean_boundary_iou_matched": null,
+          "mean_hd95_px_matched": null,
+          "mean_assd_px_matched": null
+        },
+        "medium": {
+          "n_gt": 18,
+          "n_matched": 17,
+          "recall_at_maskiou50": 0.9444444444444444,
+          "mean_boundary_iou_all_gt": 0.6982588006792475,
+          "mean_boundary_iou_matched": 0.7393328477780267,
+          "mean_hd95_px_matched": 7.928892511055235,
+          "mean_assd_px_matched": 0.9270310295961791
+        },
+        "large": {
+          "n_gt": 30,
+          "n_matched": 30,
+          "recall_at_maskiou50": 1.0,
+          "mean_boundary_iou_all_gt": 0.8219369709665005,
+          "mean_boundary_iou_matched": 0.8219369709665005,
+          "mean_hd95_px_matched": 7.35765544515561,
+          "mean_assd_px_matched": 0.680894023728327
+        }
+      },
+      "per_crop": [
+        {
+          "id": "three-balloons",
+          "image": "410488422_5f8991f26e_b.jpg",
+          "xyxy": [
+            80,
+            0,
+            1024,
+            320
+          ],
+          "n_gt_in_crop": 3,
+          "mean_boundary_iou_all_gt": 0.8550846243332452,
+          "routes": [
+            {
+              "route": "roi",
+              "reason": "large_crowded",
+              "conf": 0.7726061344146729
+            },
+            {
+              "route": "roi",
+              "reason": "large_crowded",
+              "conf": 0.7542703747749329
+            },
+            {
+              "route": "proto",
+              "reason": "large_isolated",
+              "conf": 0.9163135886192322
+            }
+          ]
+        },
+        {
+          "id": "right-balloon",
+          "image": "410488422_5f8991f26e_b.jpg",
+          "xyxy": [
+            576,
+            0,
+            1024,
+            400
+          ],
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.8425324675324676,
+          "routes": [
+            {
+              "route": "proto",
+              "reason": "large_isolated",
+              "conf": 0.9163135886192322
+            }
+          ]
+        },
+        {
+          "id": "yellow-balloon",
+          "image": "5555705118_3390d70abe_b.jpg",
+          "xyxy": [
+            180,
+            0,
+            620,
+            460
+          ],
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.8785523047643624,
+          "routes": [
+            {
+              "route": "proto",
+              "reason": "large_isolated",
+              "conf": 0.9557086229324341
+            }
+          ]
+        },
+        {
+          "id": "purple-balloon",
+          "image": "24631331976_defa3bb61f_k.jpg",
+          "xyxy": [
+            500,
+            250,
+            1040,
+            880
+          ],
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.8814448548964368,
+          "routes": [
+            {
+              "route": "proto",
+              "reason": "large_isolated",
+              "conf": 0.9329044818878174
+            }
+          ]
+        },
+        {
+          "id": "puffles-cluster",
+          "image": "5603212091_2dfe16ea72_b.jpg",
+          "xyxy": [
+            40,
+            40,
+            750,
+            820
+          ],
+          "n_gt_in_crop": 7,
+          "mean_boundary_iou_all_gt": 0.7524399011520279,
+          "routes": [
+            {
+              "route": "roi",
+              "reason": "large_crowded",
+              "conf": 0.9562234878540039
+            },
+            {
+              "route": "roi",
+              "reason": "large_crowded",
+              "conf": 0.97185218334198
+            },
+            {
+              "route": "roi",
+              "reason": "large_crowded",
+              "conf": 0.9890004396438599
+            },
+            {
+              "route": "roi",
+              "reason": "large_crowded",
+              "conf": 0.9650231003761292
+            },
+            {
+              "route": "proto",
+              "reason": "large_crowded",
+              "conf": 0.4399782121181488
+            },
+            {
+              "route": "roi",
+              "reason": "large_crowded",
+              "conf": 0.9803415536880493
+            },
+            {
+              "route": "proto",
+              "reason": "small_and_crowded",
+              "conf": 0.008130228146910667
+            }
+          ]
+        }
+      ],
+      "routing_tally": {
+        "n_high_conf_instances": 47,
+        "n_low_conf_kept": 913,
+        "by_route": {
+          "roi": 32,
+          "proto": 15
+        },
+        "by_reason": {
+          "large_crowded": 25,
+          "large_isolated": 9,
+          "small_or_medium": 8,
+          "small_and_crowded": 5
+        },
+        "by_kind": {
+          "matched": 35,
+          "proto_only": 8,
+          "roi_only": 4
+        },
+        "by_fallback": {
+          "None": 37,
+          "roi_missing_keep_proto": 8,
+          "proto_missing_keep_roi": 2
+        },
+        "n_large_isolated_proto": 7,
+        "n_large_crowded_roi": 23,
+        "n_small_or_medium_roi": 7
+      }
+    },
+    {
+      "method": "hybridB",
+      "title": "反向混合 B（proto 1024 + RoI 14/28）",
+      "box_mAP50": 0.8633496837865471,
+      "box_mAP50_95": 0.6907662699943848,
+      "mask_mAP50": 0.8633496837865471,
+      "mask_mAP50_95": 0.6212455575104024,
+      "mean_boundary_iou_all_gt": 0.7908144423368646,
+      "n_matched": 49,
+      "n_gt": 50,
+      "by_bin": {
+        "small": {
+          "n_gt": 2,
+          "n_matched": 1,
+          "recall_at_maskiou50": 0.5,
+          "mean_boundary_iou_all_gt": 0.36752136752136755,
+          "mean_boundary_iou_matched": 0.7350427350427351,
+          "mean_hd95_px_matched": 1.0,
+          "mean_assd_px_matched": 0.19243593646426593
+        },
+        "medium": {
+          "n_gt": 18,
+          "n_matched": 18,
+          "recall_at_maskiou50": 1.0,
+          "mean_boundary_iou_all_gt": 0.7746295504771781,
+          "mean_boundary_iou_matched": 0.7746295504771781,
+          "mean_hd95_px_matched": 6.772636877694787,
+          "mean_assd_px_matched": 0.789100029414998
+        },
+        "large": {
+          "n_gt": 30,
+          "n_matched": 30,
+          "recall_at_maskiou50": 1.0,
+          "mean_boundary_iou_all_gt": 0.8287449157737093,
+          "mean_boundary_iou_matched": 0.8287449157737093,
+          "mean_hd95_px_matched": 7.693933706475639,
+          "mean_assd_px_matched": 0.7138785795461969
+        }
+      },
+      "per_crop": [
+        {
+          "id": "three-balloons",
+          "image": "410488422_5f8991f26e_b.jpg",
+          "xyxy": [
+            80,
+            0,
+            1024,
+            320
+          ],
+          "n_gt_in_crop": 3,
+          "mean_boundary_iou_all_gt": 0.861951719751819,
+          "routes": [
+            {
+              "route": "roi",
+              "reason": "large_crowded",
+              "conf": 0.7726061344146729
+            },
+            {
+              "route": "roi",
+              "reason": "large_crowded",
+              "conf": 0.7542703747749329
+            },
+            {
+              "route": "proto",
+              "reason": "large_isolated",
+              "conf": 0.9593731164932251
+            }
+          ]
+        },
+        {
+          "id": "right-balloon",
+          "image": "410488422_5f8991f26e_b.jpg",
+          "xyxy": [
+            576,
+            0,
+            1024,
+            400
+          ],
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.863133753788189,
+          "routes": [
+            {
+              "route": "proto",
+              "reason": "large_isolated",
+              "conf": 0.9593731164932251
+            }
+          ]
+        },
+        {
+          "id": "yellow-balloon",
+          "image": "5555705118_3390d70abe_b.jpg",
+          "xyxy": [
+            180,
+            0,
+            620,
+            460
+          ],
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.9102214930270713,
+          "routes": [
+            {
+              "route": "proto",
+              "reason": "large_isolated",
+              "conf": 0.9641022086143494
+            }
+          ]
+        },
+        {
+          "id": "purple-balloon",
+          "image": "24631331976_defa3bb61f_k.jpg",
+          "xyxy": [
+            500,
+            250,
+            1040,
+            880
+          ],
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.9303362768709303,
+          "routes": [
+            {
+              "route": "proto",
+              "reason": "large_isolated",
+              "conf": 0.9638099074363708
+            }
+          ]
+        },
+        {
+          "id": "puffles-cluster",
+          "image": "5603212091_2dfe16ea72_b.jpg",
+          "xyxy": [
+            40,
+            40,
+            750,
+            820
+          ],
+          "n_gt_in_crop": 7,
+          "mean_boundary_iou_all_gt": 0.7730362915020195,
+          "routes": [
+            {
+              "route": "roi",
+              "reason": "large_crowded",
+              "conf": 0.9562234878540039
+            },
+            {
+              "route": "roi",
+              "reason": "large_crowded",
+              "conf": 0.97185218334198
+            },
+            {
+              "route": "roi",
+              "reason": "large_crowded",
+              "conf": 0.9890004396438599
+            },
+            {
+              "route": "roi",
+              "reason": "large_crowded",
+              "conf": 0.9650231003761292
+            },
+            {
+              "route": "roi",
+              "reason": "small_and_crowded",
+              "conf": 0.030805181711912155
+            },
+            {
+              "route": "roi",
+              "reason": "large_crowded",
+              "conf": 0.9803415536880493
+            },
+            {
+              "route": "proto",
+              "reason": "small_or_medium",
+              "conf": 0.8468917012214661
+            }
+          ]
+        }
+      ],
+      "routing_tally": {
+        "n_high_conf_instances": 46,
+        "n_low_conf_kept": 579,
+        "by_route": {
+          "proto": 16,
+          "roi": 30
+        },
+        "by_reason": {
+          "large_isolated": 11,
+          "small_or_medium": 8,
+          "large_crowded": 22,
+          "small_and_crowded": 5
+        },
+        "by_kind": {
+          "matched": 37,
+          "proto_only": 7,
+          "roi_only": 2
+        },
+        "by_fallback": {
+          "None": 39,
+          "roi_missing_keep_proto": 6,
+          "proto_missing_keep_roi": 1
+        },
+        "n_large_isolated_proto": 10,
+        "n_large_crowded_roi": 22,
+        "n_small_or_medium_roi": 7
+      }
+    }
+  ],
+  "aligned_B": [
+    {
+      "id": "three-balloons",
+      "image": "410488422_5f8991f26e_b.jpg",
+      "xyxy": [
+        80,
+        0,
+        1024,
+        320
+      ],
+      "scores": {
+        "imgsz1024": {
+          "n_gt_in_crop": 3,
+          "mean_boundary_iou_all_gt": 0.867324903343529,
+          "routes": [
+            {
+              "route": null,
+              "reason": null
+            },
+            {
+              "route": null,
+              "reason": null
+            },
+            {
+              "route": null,
+              "reason": null
+            }
+          ]
+        },
+        "roi14": {
+          "n_gt_in_crop": 3,
+          "mean_boundary_iou_all_gt": 0.8471169994391058,
+          "routes": [
+            {
+              "route": null,
+              "reason": null
+            },
+            {
+              "route": null,
+              "reason": null
+            },
+            {
+              "route": null,
+              "reason": null
+            }
+          ]
+        },
+        "hybridB": {
+          "n_gt_in_crop": 3,
+          "mean_boundary_iou_all_gt": 0.861951719751819,
+          "routes": [
+            {
+              "route": "roi",
+              "reason": "large_crowded"
+            },
+            {
+              "route": "roi",
+              "reason": "large_crowded"
+            },
+            {
+              "route": "proto",
+              "reason": "large_isolated"
+            }
+          ]
+        }
+      },
+      "path": "/Users/figo/cv/yolo26-roi-balloon-exps/hybrid/aligned/three-balloons.jpg"
+    },
+    {
+      "id": "right-balloon",
+      "image": "410488422_5f8991f26e_b.jpg",
+      "xyxy": [
+        576,
+        0,
+        1024,
+        400
+      ],
+      "scores": {
+        "imgsz1024": {
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.863133753788189,
+          "routes": [
+            {
+              "route": null,
+              "reason": null
+            }
+          ]
+        },
+        "roi14": {
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.8186295928500497,
+          "routes": [
+            {
+              "route": null,
+              "reason": null
+            }
+          ]
+        },
+        "hybridB": {
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.863133753788189,
+          "routes": [
+            {
+              "route": "proto",
+              "reason": "large_isolated"
+            }
+          ]
+        }
+      },
+      "path": "/Users/figo/cv/yolo26-roi-balloon-exps/hybrid/aligned/right-balloon.jpg"
+    },
+    {
+      "id": "yellow-balloon",
+      "image": "5555705118_3390d70abe_b.jpg",
+      "xyxy": [
+        180,
+        0,
+        620,
+        460
+      ],
+      "scores": {
+        "imgsz1024": {
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.9102214930270713,
+          "routes": [
+            {
+              "route": null,
+              "reason": null
+            }
+          ]
+        },
+        "roi14": {
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.8127231318478395,
+          "routes": [
+            {
+              "route": null,
+              "reason": null
+            }
+          ]
+        },
+        "hybridB": {
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.9102214930270713,
+          "routes": [
+            {
+              "route": "proto",
+              "reason": "large_isolated"
+            }
+          ]
+        }
+      },
+      "path": "/Users/figo/cv/yolo26-roi-balloon-exps/hybrid/aligned/yellow-balloon.jpg"
+    },
+    {
+      "id": "purple-balloon",
+      "image": "24631331976_defa3bb61f_k.jpg",
+      "xyxy": [
+        500,
+        250,
+        1040,
+        880
+      ],
+      "scores": {
+        "imgsz1024": {
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.9303362768709303,
+          "routes": [
+            {
+              "route": null,
+              "reason": null
+            }
+          ]
+        },
+        "roi14": {
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.8688473298727156,
+          "routes": [
+            {
+              "route": null,
+              "reason": null
+            }
+          ]
+        },
+        "hybridB": {
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.9303362768709303,
+          "routes": [
+            {
+              "route": "proto",
+              "reason": "large_isolated"
+            }
+          ]
+        }
+      },
+      "path": "/Users/figo/cv/yolo26-roi-balloon-exps/hybrid/aligned/purple-balloon.jpg"
+    },
+    {
+      "id": "puffles-cluster",
+      "image": "5603212091_2dfe16ea72_b.jpg",
+      "xyxy": [
+        40,
+        40,
+        750,
+        820
+      ],
+      "scores": {
+        "imgsz1024": {
+          "n_gt_in_crop": 7,
+          "mean_boundary_iou_all_gt": 0.7565596764575843,
+          "routes": [
+            {
+              "route": null,
+              "reason": null
+            },
+            {
+              "route": null,
+              "reason": null
+            },
+            {
+              "route": null,
+              "reason": null
+            },
+            {
+              "route": null,
+              "reason": null
+            },
+            {
+              "route": null,
+              "reason": null
+            },
+            {
+              "route": null,
+              "reason": null
+            },
+            {
+              "route": null,
+              "reason": null
+            }
+          ]
+        },
+        "roi14": {
+          "n_gt_in_crop": 7,
+          "mean_boundary_iou_all_gt": 0.6585280537526028,
+          "routes": [
+            {
+              "route": null,
+              "reason": null
+            },
+            {
+              "route": null,
+              "reason": null
+            },
+            {
+              "route": null,
+              "reason": null
+            },
+            {
+              "route": null,
+              "reason": null
+            },
+            {
+              "route": null,
+              "reason": null
+            },
+            {
+              "route": null,
+              "reason": null
+            },
+            {
+              "route": null,
+              "reason": "unmatched"
+            }
+          ]
+        },
+        "hybridB": {
+          "n_gt_in_crop": 7,
+          "mean_boundary_iou_all_gt": 0.7730362915020195,
+          "routes": [
+            {
+              "route": "roi",
+              "reason": "large_crowded"
+            },
+            {
+              "route": "roi",
+              "reason": "large_crowded"
+            },
+            {
+              "route": "roi",
+              "reason": "large_crowded"
+            },
+            {
+              "route": "roi",
+              "reason": "large_crowded"
+            },
+            {
+              "route": "roi",
+              "reason": "small_and_crowded"
+            },
+            {
+              "route": "roi",
+              "reason": "large_crowded"
+            },
+            {
+              "route": "proto",
+              "reason": "small_or_medium"
+            }
+          ]
+        }
+      },
+      "path": "/Users/figo/cv/yolo26-roi-balloon-exps/hybrid/aligned/puffles-cluster.jpg"
+    }
+  ],
+  "aligned_A": [
+    {
+      "id": "three-balloons",
+      "image": "410488422_5f8991f26e_b.jpg",
+      "xyxy": [
+        80,
+        0,
+        1024,
+        320
+      ],
+      "scores": {
+        "proto": {
+          "n_gt_in_crop": 3,
+          "mean_boundary_iou_all_gt": 0.8409875174195659,
+          "routes": [
+            {
+              "route": null,
+              "reason": null
+            },
+            {
+              "route": null,
+              "reason": null
+            },
+            {
+              "route": null,
+              "reason": null
+            }
+          ]
+        },
+        "roi14": {
+          "n_gt_in_crop": 3,
+          "mean_boundary_iou_all_gt": 0.8471169994391058,
+          "routes": [
+            {
+              "route": null,
+              "reason": null
+            },
+            {
+              "route": null,
+              "reason": null
+            },
+            {
+              "route": null,
+              "reason": null
+            }
+          ]
+        },
+        "hybridA": {
+          "n_gt_in_crop": 3,
+          "mean_boundary_iou_all_gt": 0.8550846243332452,
+          "routes": [
+            {
+              "route": "roi",
+              "reason": "large_crowded"
+            },
+            {
+              "route": "roi",
+              "reason": "large_crowded"
+            },
+            {
+              "route": "proto",
+              "reason": "large_isolated"
+            }
+          ]
+        }
+      },
+      "path": "/Users/figo/cv/yolo26-roi-balloon-exps/hybrid/aligned-A/three-balloons.jpg"
+    },
+    {
+      "id": "right-balloon",
+      "image": "410488422_5f8991f26e_b.jpg",
+      "xyxy": [
+        576,
+        0,
+        1024,
+        400
+      ],
+      "scores": {
+        "proto": {
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.8425324675324676,
+          "routes": [
+            {
+              "route": null,
+              "reason": null
+            }
+          ]
+        },
+        "roi14": {
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.8186295928500497,
+          "routes": [
+            {
+              "route": null,
+              "reason": null
+            }
+          ]
+        },
+        "hybridA": {
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.8425324675324676,
+          "routes": [
+            {
+              "route": "proto",
+              "reason": "large_isolated"
+            }
+          ]
+        }
+      },
+      "path": "/Users/figo/cv/yolo26-roi-balloon-exps/hybrid/aligned-A/right-balloon.jpg"
+    },
+    {
+      "id": "yellow-balloon",
+      "image": "5555705118_3390d70abe_b.jpg",
+      "xyxy": [
+        180,
+        0,
+        620,
+        460
+      ],
+      "scores": {
+        "proto": {
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.8785523047643624,
+          "routes": [
+            {
+              "route": null,
+              "reason": null
+            }
+          ]
+        },
+        "roi14": {
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.8127231318478395,
+          "routes": [
+            {
+              "route": null,
+              "reason": null
+            }
+          ]
+        },
+        "hybridA": {
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.8785523047643624,
+          "routes": [
+            {
+              "route": "proto",
+              "reason": "large_isolated"
+            }
+          ]
+        }
+      },
+      "path": "/Users/figo/cv/yolo26-roi-balloon-exps/hybrid/aligned-A/yellow-balloon.jpg"
+    },
+    {
+      "id": "purple-balloon",
+      "image": "24631331976_defa3bb61f_k.jpg",
+      "xyxy": [
+        500,
+        250,
+        1040,
+        880
+      ],
+      "scores": {
+        "proto": {
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.8814448548964368,
+          "routes": [
+            {
+              "route": null,
+              "reason": null
+            }
+          ]
+        },
+        "roi14": {
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.8688473298727156,
+          "routes": [
+            {
+              "route": null,
+              "reason": null
+            }
+          ]
+        },
+        "hybridA": {
+          "n_gt_in_crop": 1,
+          "mean_boundary_iou_all_gt": 0.8814448548964368,
+          "routes": [
+            {
+              "route": "proto",
+              "reason": "large_isolated"
+            }
+          ]
+        }
+      },
+      "path": "/Users/figo/cv/yolo26-roi-balloon-exps/hybrid/aligned-A/purple-balloon.jpg"
+    },
+    {
+      "id": "puffles-cluster",
+      "image": "5603212091_2dfe16ea72_b.jpg",
+      "xyxy": [
+        40,
+        40,
+        750,
+        820
+      ],
+      "scores": {
+        "proto": {
+          "n_gt_in_crop": 7,
+          "mean_boundary_iou_all_gt": 0.6626854042917645,
+          "routes": [
+            {
+              "route": null,
+              "reason": null
+            },
+            {
+              "route": null,
+              "reason": null
+            },
+            {
+              "route": null,
+              "reason": null
+            },
+            {
+              "route": null,
+              "reason": null
+            },
+            {
+              "route": null,
+              "reason": null
+            },
+            {
+              "route": null,
+              "reason": null
+            },
+            {
+              "route": null,
+              "reason": null
+            }
+          ]
+        },
+        "roi14": {
+          "n_gt_in_crop": 7,
+          "mean_boundary_iou_all_gt": 0.6585280537526028,
+          "routes": [
+            {
+              "route": null,
+              "reason": null
+            },
+            {
+              "route": null,
+              "reason": null
+            },
+            {
+              "route": null,
+              "reason": null
+            },
+            {
+              "route": null,
+              "reason": null
+            },
+            {
+              "route": null,
+              "reason": null
+            },
+            {
+              "route": null,
+              "reason": null
+            },
+            {
+              "route": null,
+              "reason": "unmatched"
+            }
+          ]
+        },
+        "hybridA": {
+          "n_gt_in_crop": 7,
+          "mean_boundary_iou_all_gt": 0.7524399011520279,
+          "routes": [
+            {
+              "route": "roi",
+              "reason": "large_crowded"
+            },
+            {
+              "route": "roi",
+              "reason": "large_crowded"
+            },
+            {
+              "route": "roi",
+              "reason": "large_crowded"
+            },
+            {
+              "route": "roi",
+              "reason": "large_crowded"
+            },
+            {
+              "route": "proto",
+              "reason": "large_crowded"
+            },
+            {
+              "route": "roi",
+              "reason": "large_crowded"
+            },
+            {
+              "route": "proto",
+              "reason": "small_and_crowded"
+            }
+          ]
+        }
+      },
+      "path": "/Users/figo/cv/yolo26-roi-balloon-exps/hybrid/aligned-A/puffles-cluster.jpg"
+    }
+  ],
+  "routing_rules": {
+    "large_box_area": 9216,
+    "align_iou": 0.5,
+    "align_iou_soft": 0.3,
+    "crowd_iou": 0.1,
+    "crowd_center": "dist < 1.05 * mean(short_side_i, short_side_j)",
+    "crowd_conf": 0.25,
+    "same_object_merge": "box IoU>=0.5 only (no containment; adjacent balloons must not be merged)",
+    "crowding_components": "transitive: a component of size>=2 is crowded",
+    "area_source": "predicted proto box in original pixels when matched, else the available box",
+    "choice": "one model's complete box+mask, never RoI rewrite of a proto edge"
+  }
+}

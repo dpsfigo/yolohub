@@ -1,0 +1,45 @@
+ultralytics file: /Users/figo/cv/yolohub-smooth-paste/ultralytics/__init__.py
+ops file: /Users/figo/cv/yolohub-smooth-paste/ultralytics/utils/ops.py
+paste_roi_masks defaults (keep default smooth): (0.4,)
+loading /Users/figo/cv/yolohub/runs/segment/balloon-roi-joint/weights/best.pt
+model task segment type <class 'ultralytics.nn.tasks.SegmentationModel'>
+
+image 1/13 /Users/figo/cv/datasets/balloon-seg/images/val/14898532020_ba6199dd22_k.jpg: 448x640 26 balloons, 21.2ms
+image 2/13 /Users/figo/cv/datasets/balloon-seg/images/val/16335852991_f55de7958d_k.jpg: 640x480 42 balloons, 153.8ms
+image 3/13 /Users/figo/cv/datasets/balloon-seg/images/val/24631331976_defa3bb61f_k.jpg: 640x416 24 balloons, 155.3ms
+image 4/13 /Users/figo/cv/datasets/balloon-seg/images/val/2917282960_06beee649a_b.jpg: 448x640 6 balloons, 22.9ms
+image 5/13 /Users/figo/cv/datasets/balloon-seg/images/val/3800636873_ace2c2795f_b.jpg: 640x448 4 balloons, 130.1ms
+image 6/13 /Users/figo/cv/datasets/balloon-seg/images/val/3825919971_93fb1ec581_b.jpg: 640x448 31 balloons, 21.7ms
+image 7/13 /Users/figo/cv/datasets/balloon-seg/images/val/410488422_5f8991f26e_b.jpg: 480x640 10 balloons, 167.6ms
+image 8/13 /Users/figo/cv/datasets/balloon-seg/images/val/4581425993_72b9b15fc0_b.jpg: 640x512 12 balloons, 151.2ms
+image 9/13 /Users/figo/cv/datasets/balloon-seg/images/val/4838031651_3e7b5ea5c7_b.jpg: 448x640 12 balloons, 24.8ms
+image 10/13 /Users/figo/cv/datasets/balloon-seg/images/val/5555705118_3390d70abe_b.jpg: 640x448 13 balloons, 24.6ms
+image 11/13 /Users/figo/cv/datasets/balloon-seg/images/val/5603212091_2dfe16ea72_b.jpg: 640x480 36 balloons, 25.1ms
+image 12/13 /Users/figo/cv/datasets/balloon-seg/images/val/6810773040_3d81036d05_k.jpg: 480x640 14 balloons, 32.1ms
+image 13/13 /Users/figo/cv/datasets/balloon-seg/images/val/8053085540_a72bd21a64_k.jpg: 512x640 49 balloons, 155.0ms
+Speed: 6.9ms preprocess, 83.5ms inference, 349.0ms postprocess per image at shape (1, 3, 512, 640)
+14898532020_ba6199dd22_k.jpg: d=49 gt=9 pred=26 matched=8 BIoU_all=0.7465313086583779
+16335852991_f55de7958d_k.jpg: d=51 gt=7 pred=42 matched=7 BIoU_all=0.8116480871876667
+24631331976_defa3bb61f_k.jpg: d=49 gt=1 pred=24 matched=1 BIoU_all=0.8662842701574546
+2917282960_06beee649a_b.jpg: d=25 gt=1 pred=6 matched=1 BIoU_all=0.6903850850769356
+3800636873_ace2c2795f_b.jpg: d=25 gt=1 pred=4 matched=1 BIoU_all=0.8785273521458781
+3825919971_93fb1ec581_b.jpg: d=25 gt=6 pred=31 matched=6 BIoU_all=0.7260061065278208
+410488422_5f8991f26e_b.jpg: d=26 gt=3 pred=10 matched=3 BIoU_all=0.8439662579968594
+4581425993_72b9b15fc0_b.jpg: d=26 gt=1 pred=12 matched=1 BIoU_all=0.8983067532978933
+4838031651_3e7b5ea5c7_b.jpg: d=25 gt=3 pred=12 matched=1 BIoU_all=0.29635281550434917
+5555705118_3390d70abe_b.jpg: d=25 gt=1 pred=13 matched=1 BIoU_all=0.8135045261407722
+5603212091_2dfe16ea72_b.jpg: d=26 gt=7 pred=36 matched=6 BIoU_all=0.6656361365137436
+6810773040_3d81036d05_k.jpg: d=51 gt=4 pred=14 matched=4 BIoU_all=0.7947030179325723
+8053085540_a72bd21a64_k.jpg: d=52 gt=6 pred=49 matched=6 BIoU_all=0.8586818312981039
+WROTE /Users/figo/cv/yolo26-roi-balloon-exps/eval-protocol/metrics/smooth.json
+SUMMARY {
+  "n_matched": 46,
+  "recall_at_maskiou50": 0.92,
+  "mean_boundary_iou_all_gt": 0.7462935249968736,
+  "mean_boundary_iou_matched": 0.8111886141270365,
+  "mean_mask_iou_all_gt": 0.7949026632196348,
+  "mean_mask_iou_matched": 0.8640246339343858,
+  "n_large_gt": 30,
+  "n_large_matched": 30,
+  "mean_boundary_iou_large_all_gt": 0.8241367950225885
+}

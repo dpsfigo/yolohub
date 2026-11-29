@@ -1,0 +1,218 @@
+{
+  "maskrcnn-teacher": {
+    "method": "maskrcnn-teacher",
+    "n_gt_instances": 50,
+    "n_matched": 50,
+    "mean_boundary_iou_all_gt": 0.9085551064920865,
+    "per_image": [
+      {
+        "image": "14898532020_ba6199dd22_k",
+        "n_gt": 9,
+        "n_pred": 35,
+        "n_matched": 9,
+        "mean_boundary_iou_all_gt": 0.9078945539436426
+      },
+      {
+        "image": "16335852991_f55de7958d_k",
+        "n_gt": 7,
+        "n_pred": 9,
+        "n_matched": 7,
+        "mean_boundary_iou_all_gt": 0.932622963110305
+      },
+      {
+        "image": "24631331976_defa3bb61f_k",
+        "n_gt": 1,
+        "n_pred": 2,
+        "n_matched": 1,
+        "mean_boundary_iou_all_gt": 0.9481747654558575
+      },
+      {
+        "image": "2917282960_06beee649a_b",
+        "n_gt": 1,
+        "n_pred": 3,
+        "n_matched": 1,
+        "mean_boundary_iou_all_gt": 0.9354838709677419
+      },
+      {
+        "image": "3800636873_ace2c2795f_b",
+        "n_gt": 1,
+        "n_pred": 8,
+        "n_matched": 1,
+        "mean_boundary_iou_all_gt": 0.9384726746290264
+      },
+      {
+        "image": "3825919971_93fb1ec581_b",
+        "n_gt": 6,
+        "n_pred": 12,
+        "n_matched": 6,
+        "mean_boundary_iou_all_gt": 0.9296128781563269
+      },
+      {
+        "image": "410488422_5f8991f26e_b",
+        "n_gt": 3,
+        "n_pred": 7,
+        "n_matched": 3,
+        "mean_boundary_iou_all_gt": 0.9040758474670293
+      },
+      {
+        "image": "4581425993_72b9b15fc0_b",
+        "n_gt": 1,
+        "n_pred": 6,
+        "n_matched": 1,
+        "mean_boundary_iou_all_gt": 0.9395386647698405
+      },
+      {
+        "image": "4838031651_3e7b5ea5c7_b",
+        "n_gt": 3,
+        "n_pred": 20,
+        "n_matched": 3,
+        "mean_boundary_iou_all_gt": 0.8235366139510277
+      },
+      {
+        "image": "5555705118_3390d70abe_b",
+        "n_gt": 1,
+        "n_pred": 3,
+        "n_matched": 1,
+        "mean_boundary_iou_all_gt": 0.9132065539251168
+      },
+      {
+        "image": "5603212091_2dfe16ea72_b",
+        "n_gt": 7,
+        "n_pred": 23,
+        "n_matched": 7,
+        "mean_boundary_iou_all_gt": 0.908956805791709
+      },
+      {
+        "image": "6810773040_3d81036d05_k",
+        "n_gt": 4,
+        "n_pred": 9,
+        "n_matched": 4,
+        "mean_boundary_iou_all_gt": 0.8792938767690985
+      },
+      {
+        "image": "8053085540_a72bd21a64_k",
+        "n_gt": 6,
+        "n_pred": 9,
+        "n_matched": 6,
+        "mean_boundary_iou_all_gt": 0.9021798777968894
+      }
+    ],
+    "title": "Mask R-CNN 教师单独",
+    "infer": {
+      "weights": "/Users/figo/cv/yolo26-roi-balloon-exps/mask-distill/teacher/best.pt",
+      "epoch": 31,
+      "val_mask_iou_training": 0.8947832786822865,
+      "device": "cpu",
+      "score_thresh": 0.001,
+      "nms_thresh": 0.5,
+      "detections_per_img": 100,
+      "max_side": 1024,
+      "transform_min_size": 800,
+      "transform_max_size": 1333
+    },
+    "box_source": "teacher detector"
+  },
+  "yolo-box-maskrcnn": {
+    "method": "yolo-box-maskrcnn",
+    "n_gt_instances": 50,
+    "n_matched": 49,
+    "mean_boundary_iou_all_gt": 0.8916795971577193,
+    "per_image": [
+      {
+        "image": "14898532020_ba6199dd22_k",
+        "n_gt": 9,
+        "n_pred": 68,
+        "n_matched": 8,
+        "mean_boundary_iou_all_gt": 0.7930346523030993
+      },
+      {
+        "image": "16335852991_f55de7958d_k",
+        "n_gt": 7,
+        "n_pred": 68,
+        "n_matched": 7,
+        "mean_boundary_iou_all_gt": 0.930650301252719
+      },
+      {
+        "image": "24631331976_defa3bb61f_k",
+        "n_gt": 1,
+        "n_pred": 41,
+        "n_matched": 1,
+        "mean_boundary_iou_all_gt": 0.9426090861462465
+      },
+      {
+        "image": "2917282960_06beee649a_b",
+        "n_gt": 1,
+        "n_pred": 28,
+        "n_matched": 1,
+        "mean_boundary_iou_all_gt": 0.9318160791932649
+      },
+      {
+        "image": "3800636873_ace2c2795f_b",
+        "n_gt": 1,
+        "n_pred": 16,
+        "n_matched": 1,
+        "mean_boundary_iou_all_gt": 0.938101788170564
+      },
+      {
+        "image": "3825919971_93fb1ec581_b",
+        "n_gt": 6,
+        "n_pred": 56,
+        "n_matched": 6,
+        "mean_boundary_iou_all_gt": 0.9339002820322677
+      },
+      {
+        "image": "410488422_5f8991f26e_b",
+        "n_gt": 3,
+        "n_pred": 67,
+        "n_matched": 3,
+        "mean_boundary_iou_all_gt": 0.9027296205716949
+      },
+      {
+        "image": "4581425993_72b9b15fc0_b",
+        "n_gt": 1,
+        "n_pred": 17,
+        "n_matched": 1,
+        "mean_boundary_iou_all_gt": 0.9276998169615619
+      },
+      {
+        "image": "4838031651_3e7b5ea5c7_b",
+        "n_gt": 3,
+        "n_pred": 20,
+        "n_matched": 3,
+        "mean_boundary_iou_all_gt": 0.8729242980994659
+      },
+      {
+        "image": "5555705118_3390d70abe_b",
+        "n_gt": 1,
+        "n_pred": 29,
+        "n_matched": 1,
+        "mean_boundary_iou_all_gt": 0.9106955724390883
+      },
+      {
+        "image": "5603212091_2dfe16ea72_b",
+        "n_gt": 7,
+        "n_pred": 86,
+        "n_matched": 7,
+        "mean_boundary_iou_all_gt": 0.9050121095802905
+      },
+      {
+        "image": "6810773040_3d81036d05_k",
+        "n_gt": 4,
+        "n_pred": 63,
+        "n_matched": 4,
+        "mean_boundary_iou_all_gt": 0.9031899772313803
+      },
+      {
+        "image": "8053085540_a72bd21a64_k",
+        "n_gt": 6,
+        "n_pred": 32,
+        "n_matched": 6,
+        "mean_boundary_iou_all_gt": 0.9004975685472782
+      }
+    ],
+    "title": "YOLO 框 + 教师 mask 头",
+    "box_source": "/Users/figo/cv/yolo26-roi-balloon-exps/eval-protocol/preds/imgsz1024",
+    "yolo_boxes_unchanged": true,
+    "teacher_box_head_used": false
+  }
+}

@@ -29,6 +29,7 @@ __all__ = (
     "RTDETRDecoder",
     "Segment",
     "Segment26RoI",
+    "Segment26RoIPR",
     "SemanticSegment",
     "YOLOEDetect",
     "YOLOESegment",
@@ -520,6 +521,7 @@ class Segment26RoI(Detect):
             ConvTranspose(masks, masks, 2, 2),
             nn.Conv2d(masks, 1, 1),
         )
+        self.pointrend = False
 
     @property
     def end2end(self):
@@ -546,7 +548,7 @@ class Segment26RoI(Detect):
         Returns:
             (list[str]): Module names relative to the parsed sequential model, such as ``"23.cv2"``.
         """
-        return [f"{head_index}.{name}" for name, _ in self.named_children() if name not in {"roi_proj", "mask_head"}]
+        return [f"{head_index}.{name}" for name, _ in self.named_children() if name not in {"roi_proj", "mask_head", "point_head"}]
 
     def forward(self, x: list[torch.Tensor]) -> tuple | dict[str, torch.Tensor]:
         """Run the detection head and, at inference, attach one class-agnostic mask per one-to-one box.
@@ -574,37 +576,60 @@ class Segment26RoI(Detect):
         boxes = outputs[0]
         stride0 = float(self.stride[0])
         self.mask_imgsz = (int(x[0].shape[-2] * stride0), int(x[0].shape[-1] * stride0))
-        return (boxes, self.mask_logits(projected, boxes[..., :4])), raw
+        if self.pointrend:
+            logits, feat = self.mask_logits(projected, boxes[..., :4], return_feat=True)
+            batch, count = logits.shape[:2]
+            logits = self._render(feat, logits.reshape(-1, self.mask_size, self.mask_size))
+            logits = logits.view(batch, count, *logits.shape[-2:])
+        else:
+            logits = self.mask_logits(projected, boxes[..., :4])
+        return (boxes, logits), raw
 
     def mask_logits(
-        self, feats: list[torch.Tensor], boxes: torch.Tensor, batch_idx: torch.Tensor | None = None
-    ) -> torch.Tensor:
+        self,
+        feats: list[torch.Tensor],
+        boxes: torch.Tensor,
+        batch_idx: torch.Tensor | None = None,
+        return_feat: bool = False,
+    ) -> torch.Tensor | tuple[torch.Tensor, torch.Tensor]:
         """Predict class-agnostic mask logits for image-pixel xyxy boxes.
 
         Args:
             feats (list[torch.Tensor]): Projected P3, P4, and P5 maps, each `(B, mask_channels, H, W)`.
             boxes (torch.Tensor): Boxes in input-image pixels, shaped `(B, N, 4)` or `(R, 4)` when `batch_idx` is set.
             batch_idx (torch.Tensor | None): Image index per row of a flat `(R, 4)` box tensor.
+            return_feat (bool): If True, also return the RoI-aligned features used by the mask stack.
 
         Returns:
-            (torch.Tensor): Logits shaped `(B, N, mask_size, mask_size)` or `(R, mask_size, mask_size)`.
+            (torch.Tensor | tuple): Logits shaped `(B, N, H, W)` or `(R, H, W)`. With PointRend at inference, `H` and
+                `W` are `render_size`; otherwise they are `mask_size`. `return_feat` adds `(R, C, roi_size, roi_size)`.
         """
         if batch_idx is None:
             batch, count, _ = boxes.shape
             flat = self._valid_xyxy(boxes.detach()).reshape(-1, 4)
             batch_idx = torch.arange(batch, device=boxes.device).repeat_interleave(count)
-            return self._flat_mask_logits(feats, flat, batch_idx).view(batch, count, self.mask_size, self.mask_size)
-        return self._flat_mask_logits(feats, self._valid_xyxy(boxes.detach()), batch_idx)
+            out = self._flat_mask_logits(feats, flat, batch_idx, return_feat=return_feat)
+            if return_feat:
+                logits, feat = out
+                return logits.view(batch, count, *logits.shape[-2:]), feat
+            return out.view(batch, count, *out.shape[-2:])
+        return self._flat_mask_logits(feats, self._valid_xyxy(boxes.detach()), batch_idx, return_feat=return_feat)
 
     def _flat_mask_logits(
-        self, feats: list[torch.Tensor], boxes: torch.Tensor, batch_idx: torch.Tensor
-    ) -> torch.Tensor:
+        self,
+        feats: list[torch.Tensor],
+        boxes: torch.Tensor,
+        batch_idx: torch.Tensor,
+        return_feat: bool = False,
+    ) -> torch.Tensor | tuple[torch.Tensor, torch.Tensor]:
         """RoIAlign each box from one FPN level and run the mask stack. `boxes` are already clamped xyxy pixels."""
         from ultralytics.utils.ops import roi_align
 
         count = boxes.shape[0]
         if count == 0:
-            return boxes.new_zeros(0, self.mask_size, self.mask_size)
+            logits = boxes.new_zeros(0, self.mask_size, self.mask_size)
+            feat = boxes.new_zeros(0, self.mask_channels, self.roi_size, self.roi_size)
+            return (logits, feat) if return_feat else logits
         wh = (boxes[:, 2:] - boxes[:, :2]).clamp(min=1)
         # FPN: level 4 (stride 16) is the canonical 224px box. P3/P4/P5 are levels 3/4/5.
         level = (4 + torch.log2(wh.prod(1).sqrt() / 224)).floor().to(torch.long) - 3
@@ -616,13 +641,109 @@ class Segment26RoI(Detect):
         ]
         stacked = torch.stack(pooled, 0)
         index = level.view(1, count, 1, 1, 1).expand(1, count, self.mask_channels, self.roi_size, self.roi_size)
-        return self.mask_head(stacked.gather(0, index).squeeze(0)).squeeze(1)
+        roi_feat = stacked.gather(0, index).squeeze(0)
+        logits = self.mask_head(roi_feat).squeeze(1)
+        return (logits, roi_feat) if return_feat else logits
+
+    def _render(self, roi_feat: torch.Tensor, coarse: torch.Tensor) -> torch.Tensor:
+        """Upsample the coarse RoI mask and refine the most uncertain points with the point head."""
+        size = int(getattr(self, "render_size", self.mask_size * 2))
+        up = F.interpolate(coarse[:, None], size=(size, size), mode="bilinear", align_corners=False).squeeze(1)
+        count = up.shape[0]
+        if count == 0 or not hasattr(self, "point_head"):
+            return up
+        k = min(int(getattr(self, "point_infer", 28 * 28)), size * size)
+        pts = self._uncertain_points(up, k)
+        refined = self._refine_at(roi_feat, coarse, pts)
+        xs = (pts[..., 0] * (size - 1)).round().clamp(0, size - 1).long()
+        ys = (pts[..., 1] * (size - 1)).round().clamp(0, size - 1).long()
+        flat = up.reshape(count, -1)
+        flat.scatter_(1, ys * size + xs, refined)
+        return flat.view(count, size, size)
+
+    def sample_training_points(
+        self, roi_feat: torch.Tensor, coarse: torch.Tensor
+    ) -> tuple[torch.Tensor, torch.Tensor]:
+        """Sample uncertain and random points on the coarse mask and predict refined logits at those points."""
+        n_points = int(getattr(self, "point_train", 14 * 14))
+        oversample = float(getattr(self, "point_oversample", 3.0))
+        importance = float(getattr(self, "point_importance", 0.75))
+        count = coarse.shape[0]
+        n_over = max(int(n_points * oversample), n_points)
+        pts = torch.rand(count, n_over, 2, device=coarse.device, dtype=coarse.dtype)
+        logits = self._sample_feat(coarse[:, None].detach(), pts).squeeze(-1)
+        n_imp = min(int(round(importance * n_points)), n_points)
+        n_rnd = n_points - n_imp
+        if n_imp:
+            imp_idx = (-(logits.sigmoid() - 0.5).abs()).topk(n_imp, dim=1).indices
+            imp_pts = pts.gather(1, imp_idx.unsqueeze(-1).expand(-1, -1, 2))
+        else:
+            imp_pts = pts.new_zeros(count, 0, 2)
+        rnd_pts = torch.rand(count, n_rnd, 2, device=coarse.device, dtype=coarse.dtype) if n_rnd else imp_pts[:, :0]
+        pts = torch.cat((imp_pts, rnd_pts), 1)
+        return self._refine_at(roi_feat, coarse, pts), pts
+
+    def _refine_at(self, roi_feat: torch.Tensor, coarse: torch.Tensor, pts: torch.Tensor) -> torch.Tensor:
+        """Point head logits at RoI-normalized `(x, y)` coordinates in `[0, 1]`."""
+        fine = self._sample_feat(roi_feat, pts)
+        coarse_val = self._sample_feat(coarse[:, None], pts)
+        return self.point_head(torch.cat((fine, coarse_val), -1)).squeeze(-1)
+
+    @staticmethod
+    def _sample_feat(feat: torch.Tensor, pts: torch.Tensor) -> torch.Tensor:
+        """Bilinear-sample `(R, C, H, W)` features at `(R, P, 2)` xy points in `[0, 1]`."""
+        grid = pts.unsqueeze(2) * 2 - 1
+        sampled = F.grid_sample(feat, grid, mode="bilinear", align_corners=False, padding_mode="border")
+        return sampled.squeeze(-1).permute(0, 2, 1)
+
+    @staticmethod
+    def _uncertain_points(logits: torch.Tensor, k: int) -> torch.Tensor:
+        """Return `k` most uncertain pixel-center coordinates in `[0, 1]` for each RoI."""
+        count, height, width = logits.shape
+        _, index = (-(logits.sigmoid() - 0.5).abs()).reshape(count, -1).topk(k, dim=1)
+        ys = torch.div(index, width, rounding_mode="floor")
+        xs = index - ys * width
+        return torch.stack(((xs.float() + 0.5) / width, (ys.float() + 0.5) / height), -1)
 
     @staticmethod
     def _valid_xyxy(boxes: torch.Tensor) -> torch.Tensor:
         """Return xyxy boxes whose width and height are at least one pixel."""
         x1, y1, x2, y2 = boxes.unbind(-1)
         return torch.stack((x1, y1, torch.maximum(x2, x1 + 1), torch.maximum(y2, y1 + 1)), -1)
+
+
+class Segment26RoIPR(Segment26RoI):
+    """Segment26RoI with a lightweight PointRend-style boundary refinement.
+
+    The coarse RoI mask is unchanged. A small MLP refines uncertain points, and inference upsamples the coarse logits
+    then writes those refined values back before the mask is pasted. Default `Segment26RoI` is left as-is.
+    """
+
+    def __init__(
+        self,
+        nc: int = 80,
+        roi_size: int = 14,
+        mask_channels: int = 128,
+        reg_max: int = 16,
+        end2end: bool = False,
+        ch: list[int] | tuple[int, ...] = (),
+    ):
+        """Initialize the RoI mask head and a 3-layer point MLP on RoI features plus the coarse logit."""
+        super().__init__(nc, roi_size, mask_channels, reg_max, end2end, ch)
+        self.pointrend = True
+        self.render_size = self.mask_size * 2
+        self.point_train = 14 * 14
+        self.point_infer = 28 * 28
+        self.point_oversample = 3.0
+        self.point_importance = 0.75
+        mid = max(self.mask_channels, 32)
+        self.point_head = nn.Sequential(
+            nn.Linear(self.mask_channels + 1, mid),
+            nn.ReLU(inplace=True),
+            nn.Linear(mid, mid),
+            nn.ReLU(inplace=True),
+            nn.Linear(mid, 1),
+        )
 
 
 class OBB(Detect):

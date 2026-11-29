@@ -1,0 +1,188 @@
+{
+  "dataset": "Matterport balloon-seg val, 13 images / 50 instances",
+  "protocol": {
+    "rule": "COCO-style absolute GT mask area at original image resolution",
+    "small": "area < 1024 (32^2)",
+    "medium": "1024 <= area <= 9216 (96^2)",
+    "large": "area > 9216 (96^2)",
+    "not_used_for_binning": [
+      "bbox area",
+      "area / image_area"
+    ],
+    "compatible_with": "eval-protocol LARGE_AREA = 96*96 (experiment 8 large split)"
+  },
+  "notes": [
+    "New report only. Experiment 8 metrics/summary.json, aligned/, and scale-stratified.* were not rewritten."
+  ],
+  "methods": {
+    "proto": {
+      "method": "proto",
+      "title": "官方 proto",
+      "n_gt_total": 50,
+      "n_matched_total": 47,
+      "all": {
+        "n_gt": 50,
+        "n_matched": 47,
+        "recall_at_maskiou50": 0.94,
+        "mean_boundary_iou_all_gt": 0.7163475697274865,
+        "mean_boundary_iou_matched": 0.7620718826888156,
+        "mean_hd95_px_matched": 11.553649850115717,
+        "mean_assd_px_matched": 1.1564711742654372
+      },
+      "bins": {
+        "small": {
+          "n_gt": 2,
+          "n_matched": 0,
+          "recall_at_maskiou50": 0.0,
+          "mean_boundary_iou_all_gt": 0.0,
+          "mean_boundary_iou_matched": null,
+          "mean_hd95_px_matched": null,
+          "mean_assd_px_matched": null
+        },
+        "medium": {
+          "n_gt": 18,
+          "n_matched": 17,
+          "recall_at_maskiou50": 0.9444444444444444,
+          "mean_boundary_iou_all_gt": 0.6911734326100011,
+          "mean_boundary_iou_matched": 0.7318306933517659,
+          "mean_hd95_px_matched": 8.83025082433126,
+          "mean_assd_px_matched": 0.8655131155561298
+        },
+        "large": {
+          "n_gt": 30,
+          "n_matched": 30,
+          "recall_at_maskiou50": 1.0,
+          "mean_boundary_iou_all_gt": 0.779208556646477,
+          "mean_boundary_iou_matched": 0.779208556646477,
+          "mean_hd95_px_matched": 13.096909298060245,
+          "mean_assd_px_matched": 1.3213474075340443
+        }
+      }
+    },
+    "imgsz1024": {
+      "method": "imgsz1024",
+      "title": "官方 proto 1024",
+      "n_gt_total": 50,
+      "n_matched_total": 49,
+      "all": {
+        "n_gt": 50,
+        "n_matched": 49,
+        "recall_at_maskiou50": 0.98,
+        "mean_boundary_iou_all_gt": 0.7999115412577348,
+        "mean_boundary_iou_matched": 0.8162362665895253,
+        "mean_hd95_px_matched": 6.0741377793213776,
+        "mean_assd_px_matched": 0.6555483632269703
+      },
+      "bins": {
+        "small": {
+          "n_gt": 2,
+          "n_matched": 2,
+          "recall_at_maskiou50": 1.0,
+          "mean_boundary_iou_all_gt": 0.6741631799163179,
+          "mean_boundary_iou_matched": 0.6741631799163179,
+          "mean_hd95_px_matched": 1.6905213621651853,
+          "mean_assd_px_matched": 0.30405421864442705
+        },
+        "medium": {
+          "n_gt": 18,
+          "n_matched": 17,
+          "recall_at_maskiou50": 0.9444444444444444,
+          "mean_boundary_iou_all_gt": 0.7461381916185907,
+          "mean_boundary_iou_matched": 0.7900286734785078,
+          "mean_hd95_px_matched": 4.465812094731715,
+          "mean_assd_px_matched": 0.4679728609040919
+        },
+        "large": {
+          "n_gt": 30,
+          "n_matched": 30,
+          "recall_at_maskiou50": 1.0,
+          "mean_boundary_iou_all_gt": 0.8405587751306491,
+          "mean_boundary_iou_matched": 0.8405587751306491,
+          "mean_hd95_px_matched": 7.277763428399266,
+          "mean_assd_px_matched": 0.7852740908487709
+        }
+      }
+    },
+    "refine": {
+      "method": "refine",
+      "title": "YOLO + 边界 ROI U-Net",
+      "n_gt_total": 50,
+      "n_matched_total": 49,
+      "all": {
+        "n_gt": 50,
+        "n_matched": 49,
+        "recall_at_maskiou50": 0.98,
+        "mean_boundary_iou_all_gt": 0.8356619443796325,
+        "mean_boundary_iou_matched": 0.8527162697751351,
+        "mean_hd95_px_matched": 3.6204780237729492,
+        "mean_assd_px_matched": 0.40170144822566395
+      },
+      "bins": {
+        "small": {
+          "n_gt": 2,
+          "n_matched": 2,
+          "recall_at_maskiou50": 1.0,
+          "mean_boundary_iou_all_gt": 0.6502315852383087,
+          "mean_boundary_iou_matched": 0.6502315852383087,
+          "mean_hd95_px_matched": 4.701562118716424,
+          "mean_assd_px_matched": 0.5557519752964492
+        },
+        "medium": {
+          "n_gt": 18,
+          "n_matched": 17,
+          "recall_at_maskiou50": 0.9444444444444444,
+          "mean_boundary_iou_all_gt": 0.7792896755629614,
+          "mean_boundary_iou_matched": 0.8251302447137238,
+          "mean_hd95_px_matched": 3.902741256926406,
+          "mean_assd_px_matched": 0.4321461110459326
+        },
+        "large": {
+          "n_gt": 30,
+          "n_matched": 30,
+          "recall_at_maskiou50": 1.0,
+          "mean_boundary_iou_all_gt": 0.8818473296123901,
+          "mean_boundary_iou_matched": 0.8818473296123901,
+          "mean_hd95_px_matched": 3.3884565853230924,
+          "mean_assd_px_matched": 0.3741794374894593
+        }
+      }
+    }
+  },
+  "closeups": [
+    {
+      "crop": "three-balloons",
+      "n_gt": 3,
+      "proto": 0.8409875174195659,
+      "imgsz1024": 0.867324903343529,
+      "refine": 0.8702774811603463
+    },
+    {
+      "crop": "right-balloon",
+      "n_gt": 1,
+      "proto": 0.8425324675324676,
+      "imgsz1024": 0.863133753788189,
+      "refine": 0.8777162686937123
+    },
+    {
+      "crop": "yellow-balloon",
+      "n_gt": 1,
+      "proto": 0.8785523047643624,
+      "imgsz1024": 0.9102214930270713,
+      "refine": 0.9030620599312265
+    },
+    {
+      "crop": "purple-balloon",
+      "n_gt": 1,
+      "proto": 0.8814448548964368,
+      "imgsz1024": 0.9303362768709303,
+      "refine": 0.9357907253269917
+    },
+    {
+      "crop": "puffles-cluster",
+      "n_gt": 7,
+      "proto": 0.676406510148144,
+      "imgsz1024": 0.7600898669225197,
+      "refine": 0.8317476419198065
+    }
+  ]
+}

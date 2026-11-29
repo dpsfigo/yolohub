@@ -1,0 +1,116 @@
+{
+  "imgsz1024": {
+    "method": "imgsz1024",
+    "title": "\u5b98\u65b9 proto 1024",
+    "eval": {
+      "kind": "self_written_coco_ap",
+      "notes": [
+        "Cannot use trainer.final_eval on a frozen-YOLO + second-stage U-Net pipeline.",
+        "AP is 101-point COCO interpolation on original-resolution boxes/masks, 10 IoU thresholds 0.5:0.95.",
+        "Assignment copies Ultralytics match_predictions (non-scipy, preds sorted by descending confidence).",
+        "GT boxes are tight boxes of the label polygons (same as eval-protocol load_gt_masks).",
+        "Official proto 1024 baseline uses existing eval-protocol/preds/imgsz1024 (predict conf=0.001, iou=0.7, retina_masks=True).",
+        "Refine preds use the same first-stage boxes/conf and U-Net-refined masks, also conf=0.001 / iou=0.7 / retina_masks=True.",
+        "Do not mix these AP numbers with historical trainer.final_eval or results.csv."
+      ]
+    },
+    "box": {
+      "mAP50": 0.8904487477944206,
+      "mAP50-95": 0.7526132467801834,
+      "P_at_maxF1": 0.9999146228036547,
+      "R_at_maxF1": 0.76,
+      "n_gt": 50,
+      "n_pred": 591,
+      "ap_per_iou": [
+        0.8904487477944206,
+        0.8869698120959727,
+        0.8824670586136274,
+        0.868171567141459,
+        0.8449866365464552,
+        0.8359606750100717,
+        0.7795667946933931,
+        0.656497745081608,
+        0.5624776679841897,
+        0.3185857628406354
+      ]
+    },
+    "mask": {
+      "mAP50": 0.8934255028270577,
+      "mAP50-95": 0.6947609358988991,
+      "P_at_maxF1": 0.9999146228036547,
+      "R_at_maxF1": 0.76,
+      "n_gt": 50,
+      "n_pred": 591,
+      "ap_per_iou": [
+        0.8934255028270577,
+        0.8830110244585008,
+        0.8786008635687481,
+        0.8786008635687481,
+        0.8141411027685515,
+        0.8136608131577849,
+        0.704265913663801,
+        0.579044696969697,
+        0.340605830753354,
+        0.16225274725274724
+      ]
+    },
+    "n_images": 13
+  },
+  "refine": {
+    "method": "refine",
+    "title": "YOLO + \u8fb9\u754c ROI U-Net",
+    "eval": {
+      "kind": "self_written_coco_ap",
+      "notes": [
+        "Cannot use trainer.final_eval on a frozen-YOLO + second-stage U-Net pipeline.",
+        "AP is 101-point COCO interpolation on original-resolution boxes/masks, 10 IoU thresholds 0.5:0.95.",
+        "Assignment copies Ultralytics match_predictions (non-scipy, preds sorted by descending confidence).",
+        "GT boxes are tight boxes of the label polygons (same as eval-protocol load_gt_masks).",
+        "Official proto 1024 baseline uses existing eval-protocol/preds/imgsz1024 (predict conf=0.001, iou=0.7, retina_masks=True).",
+        "Refine preds use the same first-stage boxes/conf and U-Net-refined masks, also conf=0.001 / iou=0.7 / retina_masks=True.",
+        "Do not mix these AP numbers with historical trainer.final_eval or results.csv."
+      ]
+    },
+    "box": {
+      "mAP50": 0.8904487477944206,
+      "mAP50-95": 0.7526132467801834,
+      "P_at_maxF1": 0.9999146228036547,
+      "R_at_maxF1": 0.76,
+      "n_gt": 50,
+      "n_pred": 591,
+      "ap_per_iou": [
+        0.8904487477944206,
+        0.8869698120959727,
+        0.8824670586136274,
+        0.868171567141459,
+        0.8449866365464552,
+        0.8359606750100717,
+        0.7795667946933931,
+        0.656497745081608,
+        0.5624776679841897,
+        0.3185857628406354
+      ]
+    },
+    "mask": {
+      "mAP50": 0.8968724647603897,
+      "mAP50-95": 0.7479965633378105,
+      "P_at_maxF1": 0.9316714657403401,
+      "R_at_maxF1": 0.82,
+      "n_gt": 50,
+      "n_pred": 591,
+      "ap_per_iou": [
+        0.8968724647603897,
+        0.8904487477944206,
+        0.8904487477944206,
+        0.8859459943120753,
+        0.8409901556198089,
+        0.8183972105272694,
+        0.7730027685840601,
+        0.6860104139991463,
+        0.5088558059587471,
+        0.2889933240277668
+      ]
+    },
+    "n_images": 13
+  }
+}

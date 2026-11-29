@@ -755,8 +755,18 @@ class SegmentLoss26RoI(v8DetectionLoss):
         index = torch.arange(len(mask_boxes), device=self.device, dtype=boxes.dtype)[:, None]
         rois = torch.cat((index, mask_boxes), 1)
         target = roi_align(gt[:, None], rois, self.head.mask_size, spatial_scale=1.0, sampling_ratio=2)
+        target = target.gt(0.5).to(boxes.dtype).squeeze(1)
+        if getattr(self.head, "pointrend", False):
+            pred, roi_feat = self.head.mask_logits(preds["roi_feats"], boxes, image_idx, return_feat=True)
+            point_pred, pts = self.head.sample_training_points(roi_feat, pred)
+            render = int(getattr(self.head, "render_size", self.head.mask_size * 2))
+            target_hi = roi_align(gt[:, None], rois, render, spatial_scale=1.0, sampling_ratio=2)
+            point_target = self.head._sample_feat(target_hi, pts).squeeze(-1).gt(0.5).to(point_pred.dtype)
+            coarse_loss = F.binary_cross_entropy_with_logits(pred, target)
+            point_loss = F.binary_cross_entropy_with_logits(point_pred, point_target)
+            return coarse_loss + point_loss
         pred = self.head.mask_logits(preds["roi_feats"], boxes, image_idx)
-        return F.binary_cross_entropy_with_logits(pred, target.gt(0.5).to(pred.dtype).squeeze(1))
+        return F.binary_cross_entropy_with_logits(pred, target)
 
     def _pred_boxes_px(self, preds: dict[str, torch.Tensor]) -> torch.Tensor:
         """Decode one-to-one boxes to input-image xyxy pixels, detached so the mask loss does not move them."""
@@ -780,7 +790,10 @@ class SegmentLoss26RoI(v8DetectionLoss):
     def _mask_reg(self) -> torch.Tensor:
         """Zero term that keeps the mask parameters in the graph when a branch has no positive RoIs."""
         reg = torch.zeros((), device=self.device)
-        for module in (self.head.roi_proj, self.head.mask_head):
+        modules = [self.head.roi_proj, self.head.mask_head]
+        if getattr(self.head, "pointrend", False) and hasattr(self.head, "point_head"):
+            modules.append(self.head.point_head)
+        for module in modules:
             for param in module.parameters():
                 reg = reg + param.sum()
         return reg * 0

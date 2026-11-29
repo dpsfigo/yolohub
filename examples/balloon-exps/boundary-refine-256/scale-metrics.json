@@ -1,0 +1,286 @@
+{
+  "dataset": "Matterport balloon-seg val, 13 images / 50 instances",
+  "protocol": {
+    "rule": "COCO-style absolute GT mask area at original image resolution",
+    "small": "area < 1024 (32^2)",
+    "medium": "1024 <= area <= 9216 (96^2)",
+    "large": "area > 9216 (96^2)",
+    "not_used_for_binning": [
+      "bbox area",
+      "area / image_area"
+    ],
+    "compatible_with": "eval-protocol LARGE_AREA = 96*96 (experiment 8 large split)"
+  },
+  "notes": [
+    "New report only. Experiment 8 metrics/summary.json, aligned/, and scale-stratified.* were not rewritten."
+  ],
+  "methods": {
+    "imgsz1024": {
+      "method": "imgsz1024",
+      "title": "官方 proto 1024",
+      "n_gt_total": 50,
+      "n_matched_total": 49,
+      "all": {
+        "n_gt": 50,
+        "n_matched": 49,
+        "recall_at_maskiou50": 0.98,
+        "mean_boundary_iou_all_gt": 0.7999115412577348,
+        "mean_boundary_iou_matched": 0.8162362665895253,
+        "mean_hd95_px_matched": 6.0741377793213776,
+        "mean_assd_px_matched": 0.6555483632269703
+      },
+      "bins": {
+        "small": {
+          "n_gt": 2,
+          "n_matched": 2,
+          "recall_at_maskiou50": 1.0,
+          "mean_boundary_iou_all_gt": 0.6741631799163179,
+          "mean_boundary_iou_matched": 0.6741631799163179,
+          "mean_hd95_px_matched": 1.6905213621651853,
+          "mean_assd_px_matched": 0.30405421864442705
+        },
+        "medium": {
+          "n_gt": 18,
+          "n_matched": 17,
+          "recall_at_maskiou50": 0.9444444444444444,
+          "mean_boundary_iou_all_gt": 0.7461381916185907,
+          "mean_boundary_iou_matched": 0.7900286734785078,
+          "mean_hd95_px_matched": 4.465812094731715,
+          "mean_assd_px_matched": 0.4679728609040919
+        },
+        "large": {
+          "n_gt": 30,
+          "n_matched": 30,
+          "recall_at_maskiou50": 1.0,
+          "mean_boundary_iou_all_gt": 0.8405587751306491,
+          "mean_boundary_iou_matched": 0.8405587751306491,
+          "mean_hd95_px_matched": 7.277763428399266,
+          "mean_assd_px_matched": 0.7852740908487709
+        }
+      }
+    },
+    "refine": {
+      "method": "refine",
+      "title": "YOLO + 边界 ROI U-Net 128",
+      "n_gt_total": 50,
+      "n_matched_total": 49,
+      "all": {
+        "n_gt": 50,
+        "n_matched": 49,
+        "recall_at_maskiou50": 0.98,
+        "mean_boundary_iou_all_gt": 0.8356619443796325,
+        "mean_boundary_iou_matched": 0.8527162697751351,
+        "mean_hd95_px_matched": 3.6204780237729492,
+        "mean_assd_px_matched": 0.40170144822566395
+      },
+      "bins": {
+        "small": {
+          "n_gt": 2,
+          "n_matched": 2,
+          "recall_at_maskiou50": 1.0,
+          "mean_boundary_iou_all_gt": 0.6502315852383087,
+          "mean_boundary_iou_matched": 0.6502315852383087,
+          "mean_hd95_px_matched": 4.701562118716424,
+          "mean_assd_px_matched": 0.5557519752964492
+        },
+        "medium": {
+          "n_gt": 18,
+          "n_matched": 17,
+          "recall_at_maskiou50": 0.9444444444444444,
+          "mean_boundary_iou_all_gt": 0.7792896755629614,
+          "mean_boundary_iou_matched": 0.8251302447137238,
+          "mean_hd95_px_matched": 3.902741256926406,
+          "mean_assd_px_matched": 0.4321461110459326
+        },
+        "large": {
+          "n_gt": 30,
+          "n_matched": 30,
+          "recall_at_maskiou50": 1.0,
+          "mean_boundary_iou_all_gt": 0.8818473296123901,
+          "mean_boundary_iou_matched": 0.8818473296123901,
+          "mean_hd95_px_matched": 3.3884565853230924,
+          "mean_assd_px_matched": 0.3741794374894593
+        }
+      }
+    },
+    "maskrcnn-teacher": {
+      "method": "maskrcnn-teacher",
+      "title": "Mask R-CNN 教师",
+      "n_gt_total": 50,
+      "n_matched_total": 50,
+      "all": {
+        "n_gt": 50,
+        "n_matched": 50,
+        "recall_at_maskiou50": 1.0,
+        "mean_boundary_iou_all_gt": 0.9085551064920865,
+        "mean_boundary_iou_matched": 0.9085551064920865,
+        "mean_hd95_px_matched": 0.9809594316407815,
+        "mean_assd_px_matched": 0.1133711439860848
+      },
+      "bins": {
+        "small": {
+          "n_gt": 2,
+          "n_matched": 2,
+          "recall_at_maskiou50": 1.0,
+          "mean_boundary_iou_all_gt": 0.7587474645030425,
+          "mean_boundary_iou_matched": 0.7587474645030425,
+          "mean_hd95_px_matched": 3.5,
+          "mean_assd_px_matched": 0.39476241772722104
+        },
+        "medium": {
+          "n_gt": 18,
+          "n_matched": 18,
+          "recall_at_maskiou50": 1.0,
+          "mean_boundary_iou_all_gt": 0.8824477407805337,
+          "mean_boundary_iou_matched": 0.8824477407805337,
+          "mean_hd95_px_matched": 1.9796532233147768,
+          "mean_assd_px_matched": 0.16331198398060115
+        },
+        "large": {
+          "n_gt": 30,
+          "n_matched": 30,
+          "recall_at_maskiou50": 1.0,
+          "mean_boundary_iou_all_gt": 0.9342067020516214,
+          "mean_boundary_iou_matched": 0.9342067020516214,
+          "mean_hd95_px_matched": 0.21380711874576983,
+          "mean_assd_px_matched": 0.06464722173996591
+        }
+      }
+    },
+    "yolo-box-maskrcnn": {
+      "method": "yolo-box-maskrcnn",
+      "title": "YOLO 框 + 教师 mask",
+      "n_gt_total": 50,
+      "n_matched_total": 49,
+      "all": {
+        "n_gt": 50,
+        "n_matched": 49,
+        "recall_at_maskiou50": 0.98,
+        "mean_boundary_iou_all_gt": 0.8916795971577193,
+        "mean_boundary_iou_matched": 0.9098771399568563,
+        "mean_hd95_px_matched": 1.2311364624635481,
+        "mean_assd_px_matched": 0.1268284982486097
+      },
+      "bins": {
+        "small": {
+          "n_gt": 2,
+          "n_matched": 2,
+          "recall_at_maskiou50": 1.0,
+          "mean_boundary_iou_all_gt": 0.8335344038605541,
+          "mean_boundary_iou_matched": 0.8335344038605541,
+          "mean_hd95_px_matched": 1.0,
+          "mean_assd_px_matched": 0.10895601841971603
+        },
+        "medium": {
+          "n_gt": 18,
+          "n_matched": 17,
+          "recall_at_maskiou50": 0.9444444444444444,
+          "mean_boundary_iou_all_gt": 0.8348676507698929,
+          "mean_boundary_iou_matched": 0.8839775125798865,
+          "mean_hd95_px_matched": 2.2300866528435743,
+          "mean_assd_px_matched": 0.18465029938769686
+        },
+        "large": {
+          "n_gt": 30,
+          "n_matched": 30,
+          "recall_at_maskiou50": 1.0,
+          "mean_boundary_iou_all_gt": 0.9296431112102262,
+          "mean_boundary_iou_matched": 0.9296431112102262,
+          "mean_hd95_px_matched": 0.6804737854124365,
+          "mean_assd_px_matched": 0.0952543095917199
+        }
+      }
+    },
+    "refine256": {
+      "method": "refine256",
+      "title": "YOLO 框外扩 + U-Net 256",
+      "n_gt_total": 50,
+      "n_matched_total": 49,
+      "all": {
+        "n_gt": 50,
+        "n_matched": 49,
+        "recall_at_maskiou50": 0.98,
+        "mean_boundary_iou_all_gt": 0.8503903421575472,
+        "mean_boundary_iou_matched": 0.8677452470995378,
+        "mean_hd95_px_matched": 4.112490565525916,
+        "mean_assd_px_matched": 0.3660486635837503
+      },
+      "bins": {
+        "small": {
+          "n_gt": 2,
+          "n_matched": 2,
+          "recall_at_maskiou50": 1.0,
+          "mean_boundary_iou_all_gt": 0.6813099943534726,
+          "mean_boundary_iou_matched": 0.6813099943534726,
+          "mean_hd95_px_matched": 1.7365058181991682,
+          "mean_assd_px_matched": 0.29822248260550843
+        },
+        "medium": {
+          "n_gt": 18,
+          "n_matched": 17,
+          "recall_at_maskiou50": 0.9444444444444444,
+          "mean_boundary_iou_all_gt": 0.7798711477815247,
+          "mean_boundary_iou_matched": 0.8257459211804378,
+          "mean_hd95_px_matched": 6.990413845397607,
+          "mean_assd_px_matched": 0.4980878588852486
+        },
+        "large": {
+          "n_gt": 30,
+          "n_matched": 30,
+          "recall_at_maskiou50": 1.0,
+          "mean_boundary_iou_all_gt": 0.9039738819700991,
+          "mean_boundary_iou_matched": 0.9039738819700991,
+          "mean_hd95_px_matched": 2.6400663567537404,
+          "mean_assd_px_matched": 0.2957481983114508
+        }
+      }
+    }
+  },
+  "closeups": [
+    {
+      "crop": "three-balloons",
+      "n_gt": 3,
+      "imgsz1024": 0.867324903343529,
+      "refine": 0.8702774811603463,
+      "maskrcnn-teacher": 0.9040758474670293,
+      "yolo-box-maskrcnn": 0.9027296205716949,
+      "refine256": 0.9001227603795025
+    },
+    {
+      "crop": "right-balloon",
+      "n_gt": 1,
+      "imgsz1024": 0.863133753788189,
+      "refine": 0.8777162686937123,
+      "maskrcnn-teacher": 0.8651310367562222,
+      "yolo-box-maskrcnn": 0.8684329803452965,
+      "refine256": 0.8902752445697231
+    },
+    {
+      "crop": "yellow-balloon",
+      "n_gt": 1,
+      "imgsz1024": 0.9102214930270713,
+      "refine": 0.9030620599312265,
+      "maskrcnn-teacher": 0.9132065539251168,
+      "yolo-box-maskrcnn": 0.9106955724390883,
+      "refine256": 0.9277332095736922
+    },
+    {
+      "crop": "purple-balloon",
+      "n_gt": 1,
+      "imgsz1024": 0.9303362768709303,
+      "refine": 0.9357907253269917,
+      "maskrcnn-teacher": 0.9481747654558575,
+      "yolo-box-maskrcnn": 0.9426090861462465,
+      "refine256": 0.9311962820073585
+    },
+    {
+      "crop": "puffles-cluster",
+      "n_gt": 7,
+      "imgsz1024": 0.7600898669225197,
+      "refine": 0.8317476419198065,
+      "maskrcnn-teacher": 0.9099309756001298,
+      "yolo-box-maskrcnn": 0.9053891735372386,
+      "refine256": 0.8687050806377421
+    }
+  ]
+}

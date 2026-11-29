@@ -1,0 +1,490 @@
+{
+  "method": "hybridB",
+  "title": "反向混合 B（proto 1024 + RoI 14/28）",
+  "eval": {
+    "kind": "self_written_coco_ap + experiment-8 Boundary IoU",
+    "notes": [
+      "Cannot use trainer.final_eval on a two-model routed set.",
+      "AP is 101-point COCO interpolation on original-resolution boxes/masks, 10 IoU thresholds 0.5:0.95.",
+      "Assignment copies Ultralytics match_predictions (non-scipy, preds sorted by descending confidence).",
+      "GT boxes are tight boxes of the label polygons (same as eval-protocol load_gt_masks).",
+      "Preds come from existing eval-protocol predict(..., conf=0.001, iou=0.7, retina_masks=True).",
+      "Do not mix these AP numbers with results.csv or a later model.val of a single weight."
+    ]
+  },
+  "box": {
+    "mAP50": 0.8633496837865471,
+    "mAP50-95": 0.6907662699943848,
+    "P_at_maxF1": 0.8541503775245757,
+    "R_at_maxF1": 0.819895004844122,
+    "n_gt": 50,
+    "n_pred": 460,
+    "ap_per_iou": [
+      0.8633496837865471,
+      0.8441541860899279,
+      0.8441541860899279,
+      0.8184820717291115,
+      0.7752831499324443,
+      0.7470477279325973,
+      0.7206564777076521,
+      0.6138727749860332,
+      0.44848522445296646,
+      0.23217721723663998
+    ]
+  },
+  "mask": {
+    "mAP50": 0.8633496837865471,
+    "mAP50-95": 0.6212455575104024,
+    "P_at_maxF1": 0.8541503775245757,
+    "R_at_maxF1": 0.819895004844122,
+    "n_gt": 50,
+    "n_pred": 460,
+    "ap_per_iou": [
+      0.8633496837865471,
+      0.8292444020276863,
+      0.8292444020276863,
+      0.8292444020276863,
+      0.733451707059355,
+      0.6864459081681453,
+      0.6149718032700617,
+      0.444129256567647,
+      0.2922485621405351,
+      0.09012544802867382
+    ]
+  },
+  "boundary": {
+    "n_gt": 50,
+    "n_matched": 49,
+    "recall_at_maskiou50": 0.98,
+    "mean_boundary_iou_all_gt": 0.7908144423368646,
+    "mean_boundary_iou_matched": 0.8069535125886373,
+    "mean_mask_iou_all_gt": 0.8355027964470616,
+    "mean_mask_iou_matched": 0.8525538739255728,
+    "n_large_gt": 30,
+    "n_large_matched": 30,
+    "mean_boundary_iou_large_all_gt": 0.8287449157737093,
+    "by_bin": {
+      "small": {
+        "n_gt": 2,
+        "n_matched": 1,
+        "recall_at_maskiou50": 0.5,
+        "mean_boundary_iou_all_gt": 0.36752136752136755,
+        "mean_boundary_iou_matched": 0.7350427350427351,
+        "mean_hd95_px_matched": 1.0,
+        "mean_assd_px_matched": 0.19243593646426593
+      },
+      "medium": {
+        "n_gt": 18,
+        "n_matched": 18,
+        "recall_at_maskiou50": 1.0,
+        "mean_boundary_iou_all_gt": 0.7746295504771781,
+        "mean_boundary_iou_matched": 0.7746295504771781,
+        "mean_hd95_px_matched": 6.772636877694787,
+        "mean_assd_px_matched": 0.789100029414998
+      },
+      "large": {
+        "n_gt": 30,
+        "n_matched": 30,
+        "recall_at_maskiou50": 1.0,
+        "mean_boundary_iou_all_gt": 0.8287449157737093,
+        "mean_boundary_iou_matched": 0.8287449157737093,
+        "mean_hd95_px_matched": 7.693933706475639,
+        "mean_assd_px_matched": 0.7138785795461969
+      }
+    }
+  },
+  "per_crop": [
+    {
+      "id": "three-balloons",
+      "image": "410488422_5f8991f26e_b.jpg",
+      "xyxy": [
+        80,
+        0,
+        1024,
+        320
+      ],
+      "n_gt_in_crop": 3,
+      "mean_boundary_iou_all_gt": 0.861951719751819,
+      "routes": [
+        {
+          "route": "roi",
+          "reason": "large_crowded",
+          "conf": 0.7726061344146729
+        },
+        {
+          "route": "roi",
+          "reason": "large_crowded",
+          "conf": 0.7542703747749329
+        },
+        {
+          "route": "proto",
+          "reason": "large_isolated",
+          "conf": 0.9593731164932251
+        }
+      ]
+    },
+    {
+      "id": "right-balloon",
+      "image": "410488422_5f8991f26e_b.jpg",
+      "xyxy": [
+        576,
+        0,
+        1024,
+        400
+      ],
+      "n_gt_in_crop": 1,
+      "mean_boundary_iou_all_gt": 0.863133753788189,
+      "routes": [
+        {
+          "route": "proto",
+          "reason": "large_isolated",
+          "conf": 0.9593731164932251
+        }
+      ]
+    },
+    {
+      "id": "yellow-balloon",
+      "image": "5555705118_3390d70abe_b.jpg",
+      "xyxy": [
+        180,
+        0,
+        620,
+        460
+      ],
+      "n_gt_in_crop": 1,
+      "mean_boundary_iou_all_gt": 0.9102214930270713,
+      "routes": [
+        {
+          "route": "proto",
+          "reason": "large_isolated",
+          "conf": 0.9641022086143494
+        }
+      ]
+    },
+    {
+      "id": "purple-balloon",
+      "image": "24631331976_defa3bb61f_k.jpg",
+      "xyxy": [
+        500,
+        250,
+        1040,
+        880
+      ],
+      "n_gt_in_crop": 1,
+      "mean_boundary_iou_all_gt": 0.9303362768709303,
+      "routes": [
+        {
+          "route": "proto",
+          "reason": "large_isolated",
+          "conf": 0.9638099074363708
+        }
+      ]
+    },
+    {
+      "id": "puffles-cluster",
+      "image": "5603212091_2dfe16ea72_b.jpg",
+      "xyxy": [
+        40,
+        40,
+        750,
+        820
+      ],
+      "n_gt_in_crop": 7,
+      "mean_boundary_iou_all_gt": 0.7730362915020195,
+      "routes": [
+        {
+          "route": "roi",
+          "reason": "large_crowded",
+          "conf": 0.9562234878540039
+        },
+        {
+          "route": "roi",
+          "reason": "large_crowded",
+          "conf": 0.97185218334198
+        },
+        {
+          "route": "roi",
+          "reason": "large_crowded",
+          "conf": 0.9890004396438599
+        },
+        {
+          "route": "roi",
+          "reason": "large_crowded",
+          "conf": 0.9650231003761292
+        },
+        {
+          "route": "roi",
+          "reason": "small_and_crowded",
+          "conf": 0.030805181711912155
+        },
+        {
+          "route": "roi",
+          "reason": "large_crowded",
+          "conf": 0.9803415536880493
+        },
+        {
+          "route": "proto",
+          "reason": "small_or_medium",
+          "conf": 0.8468917012214661
+        }
+      ]
+    }
+  ],
+  "per_image": [
+    {
+      "image": "14898532020_ba6199dd22_k",
+      "n_gt": 9,
+      "n_matched": 9,
+      "mean_boundary_iou_all_gt": 0.8121106658140872
+    },
+    {
+      "image": "16335852991_f55de7958d_k",
+      "n_gt": 7,
+      "n_matched": 7,
+      "mean_boundary_iou_all_gt": 0.8080776886104478
+    },
+    {
+      "image": "24631331976_defa3bb61f_k",
+      "n_gt": 1,
+      "n_matched": 1,
+      "mean_boundary_iou_all_gt": 0.9303362768709303
+    },
+    {
+      "image": "2917282960_06beee649a_b",
+      "n_gt": 1,
+      "n_matched": 1,
+      "mean_boundary_iou_all_gt": 0.7300846725419042
+    },
+    {
+      "image": "3800636873_ace2c2795f_b",
+      "n_gt": 1,
+      "n_matched": 1,
+      "mean_boundary_iou_all_gt": 0.9448899256451377
+    },
+    {
+      "image": "3825919971_93fb1ec581_b",
+      "n_gt": 6,
+      "n_matched": 6,
+      "mean_boundary_iou_all_gt": 0.7212613312924397
+    },
+    {
+      "image": "410488422_5f8991f26e_b",
+      "n_gt": 3,
+      "n_matched": 3,
+      "mean_boundary_iou_all_gt": 0.861951719751819
+    },
+    {
+      "image": "4581425993_72b9b15fc0_b",
+      "n_gt": 1,
+      "n_matched": 1,
+      "mean_boundary_iou_all_gt": 0.9118623603984304
+    },
+    {
+      "image": "4838031651_3e7b5ea5c7_b",
+      "n_gt": 3,
+      "n_matched": 2,
+      "mean_boundary_iou_all_gt": 0.5595839574471372
+    },
+    {
+      "image": "5555705118_3390d70abe_b",
+      "n_gt": 1,
+      "n_matched": 1,
+      "mean_boundary_iou_all_gt": 0.9102214930270713
+    },
+    {
+      "image": "5603212091_2dfe16ea72_b",
+      "n_gt": 7,
+      "n_matched": 7,
+      "mean_boundary_iou_all_gt": 0.7730362915020195
+    },
+    {
+      "image": "6810773040_3d81036d05_k",
+      "n_gt": 4,
+      "n_matched": 4,
+      "mean_boundary_iou_all_gt": 0.7887571208089317
+    },
+    {
+      "image": "8053085540_a72bd21a64_k",
+      "n_gt": 6,
+      "n_matched": 6,
+      "mean_boundary_iou_all_gt": 0.8315550054430766
+    }
+  ],
+  "weights": {
+    "proto": "/Users/figo/cv/yolohub-imgsz-1024/runs/segment/balloon-proto-imgsz-1024/weights/best.pt",
+    "roi": "/Users/figo/cv/yolohub/runs/segment/balloon-roi-joint/weights/best.pt",
+    "proto_imgsz": 1024,
+    "roi_imgsz": 640
+  },
+  "routing_rules": {
+    "large_box_area": 9216,
+    "align_iou": 0.5,
+    "align_iou_soft": 0.3,
+    "crowd_iou": 0.1,
+    "crowd_center": "dist < 1.05 * mean(short_side_i, short_side_j)",
+    "crowd_conf": 0.25,
+    "same_object_merge": "box IoU>=0.5 only (no containment; adjacent balloons must not be merged)",
+    "crowding_components": "transitive: a component of size>=2 is crowded",
+    "area_source": "predicted proto box in original pixels when matched, else the available box",
+    "choice": "one model's complete box+mask, never RoI rewrite of a proto edge"
+  },
+  "routing_tally": {
+    "n_high_conf_instances": 46,
+    "n_low_conf_kept": 579,
+    "by_route": {
+      "proto": 16,
+      "roi": 30
+    },
+    "by_reason": {
+      "large_isolated": 11,
+      "small_or_medium": 8,
+      "large_crowded": 22,
+      "small_and_crowded": 5
+    },
+    "by_kind": {
+      "matched": 37,
+      "proto_only": 7,
+      "roi_only": 2
+    },
+    "by_fallback": {
+      "None": 39,
+      "roi_missing_keep_proto": 6,
+      "proto_missing_keep_roi": 1
+    },
+    "n_large_isolated_proto": 10,
+    "n_large_crowded_roi": 22,
+    "n_small_or_medium_roi": 7
+  },
+  "per_image_fuse": [
+    {
+      "stem": "14898532020_ba6199dd22_k",
+      "n_fused": 55,
+      "n_high": 4,
+      "n_anchors": 4,
+      "n_merged_away": 0,
+      "n_crowd_links": 0,
+      "n_proto": 3,
+      "n_roi": 1
+    },
+    {
+      "stem": "16335852991_f55de7958d_k",
+      "n_fused": 47,
+      "n_high": 6,
+      "n_anchors": 6,
+      "n_merged_away": 0,
+      "n_crowd_links": 8,
+      "n_proto": 0,
+      "n_roi": 6
+    },
+    {
+      "stem": "24631331976_defa3bb61f_k",
+      "n_fused": 40,
+      "n_high": 1,
+      "n_anchors": 1,
+      "n_merged_away": 0,
+      "n_crowd_links": 0,
+      "n_proto": 1,
+      "n_roi": 0
+    },
+    {
+      "stem": "2917282960_06beee649a_b",
+      "n_fused": 26,
+      "n_high": 2,
+      "n_anchors": 2,
+      "n_merged_away": 0,
+      "n_crowd_links": 0,
+      "n_proto": 1,
+      "n_roi": 1
+    },
+    {
+      "stem": "3800636873_ace2c2795f_b",
+      "n_fused": 14,
+      "n_high": 1,
+      "n_anchors": 1,
+      "n_merged_away": 0,
+      "n_crowd_links": 0,
+      "n_proto": 1,
+      "n_roi": 0
+    },
+    {
+      "stem": "3825919971_93fb1ec581_b",
+      "n_fused": 35,
+      "n_high": 6,
+      "n_anchors": 6,
+      "n_merged_away": 1,
+      "n_crowd_links": 4,
+      "n_proto": 2,
+      "n_roi": 4
+    },
+    {
+      "stem": "410488422_5f8991f26e_b",
+      "n_fused": 42,
+      "n_high": 4,
+      "n_anchors": 4,
+      "n_merged_away": 2,
+      "n_crowd_links": 2,
+      "n_proto": 2,
+      "n_roi": 2
+    },
+    {
+      "stem": "4581425993_72b9b15fc0_b",
+      "n_fused": 16,
+      "n_high": 1,
+      "n_anchors": 1,
+      "n_merged_away": 0,
+      "n_crowd_links": 0,
+      "n_proto": 1,
+      "n_roi": 0
+    },
+    {
+      "stem": "4838031651_3e7b5ea5c7_b",
+      "n_fused": 18,
+      "n_high": 1,
+      "n_anchors": 1,
+      "n_merged_away": 0,
+      "n_crowd_links": 0,
+      "n_proto": 1,
+      "n_roi": 0
+    },
+    {
+      "stem": "5555705118_3390d70abe_b",
+      "n_fused": 27,
+      "n_high": 1,
+      "n_anchors": 1,
+      "n_merged_away": 0,
+      "n_crowd_links": 0,
+      "n_proto": 1,
+      "n_roi": 0
+    },
+    {
+      "stem": "5603212091_2dfe16ea72_b",
+      "n_fused": 65,
+      "n_high": 7,
+      "n_anchors": 7,
+      "n_merged_away": 0,
+      "n_crowd_links": 6,
+      "n_proto": 1,
+      "n_roi": 6
+    },
+    {
+      "stem": "6810773040_3d81036d05_k",
+      "n_fused": 40,
+      "n_high": 6,
+      "n_anchors": 6,
+      "n_merged_away": 1,
+      "n_crowd_links": 1,
+      "n_proto": 1,
+      "n_roi": 5
+    },
+    {
+      "stem": "8053085540_a72bd21a64_k",
+      "n_fused": 35,
+      "n_high": 6,
+      "n_anchors": 6,
+      "n_merged_away": 1,
+      "n_crowd_links": 6,
+      "n_proto": 1,
+      "n_roi": 5
+    }
+  ]
+}
